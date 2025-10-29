@@ -1,0 +1,1922 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cultura de El Salvador | Tradiciones y Patrimonio</title>
+    <style>
+        :root {
+            --azul-anil: #1A3E72;
+            --blanco-roto: #F5F5F5;
+            --verde-volcan: #2E5A4A;
+            --dorado-maya: #D4AF37;
+            --rojo-coral: #E74C3C;
+            --tierra-oscura: #5C4D3D;
+            --texto-oscuro: #333333;
+            --texto-claro: #FFFFFF;
+            --morado-indigena: #5D3F6A;
+            --cafe-colonial: #8B5A2B;
+            --azul-independencia: #1E5F8C;
+            --gris-moderno: #6D7B8D;
+        }
+
+        @keyframes flotar {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+            100% { transform: translateY(0px); }
+        }
+
+        @keyframes latido {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes brillo {
+            0% { box-shadow: 0 0 10px rgba(212, 175, 55, 0.5); }
+            50% { box-shadow: 0 0 30px rgba(212, 175, 55, 0.9); }
+            100% { box-shadow: 0 0 10px rgba(212, 175, 55, 0.5); }
+        }
+
+        @keyframes aparecer {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes rotar {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        @keyframes desvanecer {
+            from { opacity: 0; transform: scale(0.8); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        body {
+            font-family: 'Old Standard TT', serif;
+            color: var(--texto-oscuro);
+            margin: 0;
+            padding: 0;
+            position: relative;
+            overflow-x: hidden;
+            line-height: 1.6;
+            scroll-behavior: smooth;
+            background-color: var(--blanco-roto);
+            background-image: url('https://www.transparenttextures.com/patterns/cream-paper.png');
+        }
+
+        .textura-fondo {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('https://www.transparenttextures.com/patterns/old-map.png');
+            opacity: 0.1;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        /* Hero Section */
+        .hero-cultura {
+            background: linear-gradient(135deg, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)), 
+                        url('https://deih43ym53wif.cloudfront.net/large_mayan-pyramid-tazumal-el-salvador-shutterstock_1302181369.jpg_f72efcd375.jpg') center/cover no-repeat;
+            color: var(--dorado-maya);
+            text-align: center;
+            padding: 8rem 1rem 12rem;
+            position: relative;
+            clip-path: polygon(0 0, 100% 0, 100% 90%, 0 100%);
+            margin-bottom: 5rem;
+            overflow: hidden;
+        }
+
+        .hero-cultura::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at center, transparent 0%, rgba(0,0,0,0.7) 100%);
+            z-index: 0;
+        }
+
+        .hero-contenido {
+            max-width: 800px;
+            margin: 0 auto;
+            animation: aparecer 1.5s ease-out;
+            position: relative;
+            z-index: 2;
+        }
+
+        .titulo-principal {
+            font-family: 'Cinzel Decorative', cursive;
+            font-size: 4.5rem;
+            margin: 0 0 1.5rem;
+            text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.7);
+            letter-spacing: 2px;
+            color: var(--dorado-maya);
+            position: relative;
+            display: inline-block;
+            animation: latido 4s infinite;
+        }
+
+        .titulo-principal::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80%;
+            height: 3px;
+            background: linear-gradient(to right, transparent, var(--dorado-maya), transparent);
+        }
+
+        .subtitulo-hero {
+            font-family: 'Marcellus SC', serif;
+            font-size: 1.8rem;
+            font-style: italic;
+            color: var(--dorado-maya);
+            background: rgba(0, 0, 0, 0.6);
+            display: inline-block;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            border: 2px solid var(--dorado-maya);
+            position: relative;
+            backdrop-filter: blur(5px);
+            animation: flotar 3s ease-in-out infinite;
+        }
+
+        .subtitulo-hero::before, .subtitulo-hero::after {
+            content: '✧';
+            color: var(--dorado-maya);
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+
+        .subtitulo-hero::before { left: 10px; }
+        .subtitulo-hero::after { right: 10px; }
+
+        /* Navegación */
+        .navegacion {
+            background: linear-gradient(to right, var(--azul-anil), var(--verde-volcan));
+            padding: 1.2rem 0;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(5px);
+        }
+
+        .menu {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .menu li {
+            margin: 0 1.2rem;
+            position: relative;
+        }
+
+        .enlace-menu {
+            color: var(--blanco-roto);
+            text-decoration: none;
+            font-family: 'Marcellus SC', serif;
+            font-size: 1.1rem;
+            letter-spacing: 1px;
+            padding: 0.6rem 1.2rem;
+            border-radius: 30px;
+            transition: all 0.3s ease;
+            position: relative;
+            display: inline-block;
+            overflow: hidden;
+        }
+
+        .enlace-menu::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 2px;
+            background-color: var(--dorado-maya);
+            transition: all 0.3s ease;
+        }
+
+        .enlace-menu:hover {
+            background: rgba(212, 175, 55, 0.2);
+            color: var(--dorado-maya);
+            transform: translateY(-3px);
+        }
+
+        .enlace-menu:hover::before {
+            width: 70%;
+        }
+
+        /* Contenido principal */
+        .contenido-principal {
+            max-width: 1200px;
+            margin: 3rem auto;
+            padding: 0 1.5rem;
+        }
+
+        /* Sección introductoria */
+        .seccion-intro {
+            text-align: center;
+            margin-bottom: 5rem;
+            position: relative;
+            background: rgba(245, 245, 245, 0.9);
+            padding: 4rem 2rem;
+            border-radius: 15px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+        }
+
+        .seccion-intro::before {
+            content: '';
+            position: absolute;
+            top: -50px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 200px;
+            height: 200px;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.2) 0%, transparent 70%);
+            z-index: -1;
+            animation: brillo 4s infinite;
+        }
+
+        .titulo-seccion {
+            font-family: 'Cinzel Decorative', cursive;
+            color: var(--azul-anil);
+            font-size: 2.8rem;
+            margin-bottom: 2rem;
+            position: relative;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+            background: linear-gradient(to right, var(--azul-anil), var(--verde-volcan));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: inline-block;
+        }
+
+        .titulo-seccion::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 150px;
+            height: 4px;
+            background: linear-gradient(to right, var(--azul-anil), var(--dorado-maya));
+            border-radius: 2px;
+        }
+
+        .texto-intro {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto 3rem;
+            line-height: 1.8;
+            animation: aparecer 1.5s ease-out;
+            position: relative;
+            padding: 2rem;
+            background: rgba(255, 255, 255, 0.7);
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            border-left: 5px solid var(--dorado-maya);
+        }
+
+        /* Sección de cultura */
+        .cultura-salvadorena {
+            margin: 6rem 0;
+        }
+
+        /* Tarjetas de categorías culturales */
+        .categorias-cultura {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .categoria-item {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.5s ease;
+            position: relative;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .categoria-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .categoria-imagen {
+            height: 250px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .categoria-imagen img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.8s ease;
+        }
+
+        .categoria-item:hover .categoria-imagen img {
+            transform: scale(1.1);
+        }
+
+        .categoria-contenido {
+            padding: 2rem;
+            position: relative;
+        }
+
+        .categoria-icono {
+            position: absolute;
+            top: -30px;
+            right: 20px;
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(to right, var(--azul-anil), var(--verde-volcan));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .categoria-titulo {
+            font-family: 'Cinzel Decorative', cursive;
+            color: var(--azul-anil);
+            margin: 0.5rem 0 1rem;
+            font-size: 1.6rem;
+            transition: all 0.3s ease;
+        }
+
+        .categoria-item:hover .categoria-titulo {
+            color: var(--rojo-coral);
+        }
+
+        .categoria-descripcion {
+            font-size: 1rem;
+            line-height: 1.7;
+            color: var(--texto-oscuro);
+            margin-bottom: 1.5rem;
+        }
+
+        .categoria-enlace {
+            display: inline-flex;
+            align-items: center;
+            color: var(--dorado-maya);
+            font-family: 'Marcellus SC', serif;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .categoria-enlace:hover {
+            color: var(--rojo-coral);
+            transform: translateX(5px);
+        }
+
+        .categoria-enlace i {
+            margin-left: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .categoria-enlace:hover i {
+            transform: translateX(5px);
+        }
+
+        /* Sección de tradiciones destacadas */
+        .tradiciones-destacadas {
+            margin: 6rem 0;
+            background: rgba(245, 245, 245, 0.9);
+            padding: 4rem 2rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+        }
+
+        .tradiciones-lista {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .tradicion-item {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.5s ease;
+        }
+
+        .tradicion-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .tradicion-cabecera {
+            display: flex;
+            align-items: center;
+            padding: 1.5rem;
+            background: linear-gradient(to right, var(--azul-anil), var(--verde-volcan));
+            color: white;
+        }
+
+        .tradicion-icono {
+            font-size: 2rem;
+            margin-right: 1rem;
+            color: var(--dorado-maya);
+        }
+
+        .tradicion-titulo {
+            font-family: 'Cinzel Decorative', cursive;
+            font-size: 1.4rem;
+            margin: 0;
+        }
+
+        .tradicion-contenido {
+            padding: 1.5rem;
+        }
+
+        .tradicion-descripcion {
+            line-height: 1.7;
+            margin-bottom: 1rem;
+        }
+
+        .tradicion-detalles {
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px dashed rgba(0, 0, 0, 0.1);
+        }
+
+        .tradicion-detalle {
+            display: flex;
+            margin-bottom: 0.8rem;
+        }
+
+        .detalle-icono {
+            color: var(--dorado-maya);
+            margin-right: 0.8rem;
+            min-width: 20px;
+        }
+
+        .detalle-texto {
+            font-size: 0.95rem;
+        }
+
+        /* Sección de gastronomía */
+        .gastronomia-salvadorena {
+            margin: 6rem 0;
+        }
+
+        .platos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .plato-item {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.5s ease;
+            position: relative;
+        }
+
+        .plato-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .plato-imagen {
+            height: 250px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .plato-imagen img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.8s ease;
+        }
+
+        .plato-item:hover .plato-imagen img {
+            transform: scale(1.1);
+        }
+
+        .plato-region {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: rgba(0, 0, 0, 0.7);
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-family: 'Marcellus SC', serif;
+        }
+
+        .plato-contenido {
+            padding: 1.5rem;
+        }
+
+        .plato-nombre {
+            font-family: 'Cinzel Decorative', cursive;
+            color: var(--azul-anil);
+            margin: 0.5rem 0;
+            font-size: 1.4rem;
+        }
+
+        .plato-descripcion {
+            font-size: 0.95rem;
+            line-height: 1.6;
+            color: var(--texto-oscuro);
+            margin-bottom: 1rem;
+        }
+
+        .plato-ingredientes {
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px dashed rgba(0, 0, 0, 0.1);
+        }
+
+        .ingredientes-titulo {
+            font-family: 'Marcellus SC', serif;
+            color: var(--dorado-maya);
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .ingredientes-lista {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .ingrediente {
+            background: rgba(212, 175, 55, 0.1);
+            color: var(--tierra-oscura);
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+        }
+
+        /* Sección de artesanías */
+        .artesanias-salvadorenas {
+            margin: 6rem 0;
+            background: rgba(245, 245, 245, 0.9);
+            padding: 4rem 2rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+        }
+
+        .artesanias-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .artesania-item {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.5s ease;
+        }
+
+        .artesania-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .artesania-imagen {
+            height: 200px;
+            overflow: hidden;
+        }
+
+        .artesania-imagen img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.8s ease;
+        }
+
+        .artesania-item:hover .artesania-imagen img {
+            transform: scale(1.1);
+        }
+
+        .artesania-contenido {
+            padding: 1.5rem;
+            text-align: center;
+        }
+
+        .artesania-nombre {
+            font-family: 'Cinzel Decorative', cursive;
+            color: var(--azul-anil);
+            margin: 0.5rem 0;
+            font-size: 1.3rem;
+        }
+
+        .artesania-origen {
+            font-family: 'Marcellus SC', serif;
+            color: var(--dorado-maya);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .artesania-descripcion {
+            font-size: 0.95rem;
+            line-height: 1.6;
+            color: var(--texto-oscuro);
+        }
+
+        /* Sección de música y danza */
+        .musica-danza {
+            margin: 6rem 0;
+        }
+
+        .expresiones-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .expresion-item {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.5s ease;
+        }
+
+        .expresion-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .expresion-video {
+            position: relative;
+            padding-bottom: 56.25%; /* 16:9 */
+            height: 0;
+            overflow: hidden;
+        }
+
+        .expresion-video iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .expresion-contenido {
+            padding: 1.5rem;
+        }
+
+        .expresion-titulo {
+            font-family: 'Cinzel Decorative', cursive;
+            color: var(--azul-anil);
+            margin: 0.5rem 0;
+            font-size: 1.4rem;
+        }
+
+        .expresion-tipo {
+            font-family: 'Marcellus SC', serif;
+            color: var(--dorado-maya);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .expresion-descripcion {
+            font-size: 0.95rem;
+            line-height: 1.6;
+            color: var(--texto-oscuro);
+        }
+
+        /* Sección de festividades */
+        .festividades-salvadorenas {
+            margin: 6rem 0;
+            background: rgba(245, 245, 245, 0.9);
+            padding: 4rem 2rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+        }
+
+        .calendario-festivo {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .festividad-item {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.5s ease;
+            position: relative;
+        }
+
+        .festividad-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .festividad-fecha {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: var(--rojo-coral);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            font-family: 'Marcellus SC', serif;
+            z-index: 2;
+        }
+
+        .festividad-imagen {
+            height: 200px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .festividad-imagen img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.8s ease;
+        }
+
+        .festividad-item:hover .festividad-imagen img {
+            transform: scale(1.1);
+        }
+
+        .festividad-contenido {
+            padding: 1.5rem;
+        }
+
+        .festividad-nombre {
+            font-family: 'Cinzel Decorative', cursive;
+            color: var(--azul-anil);
+            margin: 0.5rem 0;
+            font-size: 1.4rem;
+        }
+
+        .festividad-lugar {
+            font-family: 'Marcellus SC', serif;
+            color: var(--dorado-maya);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .festividad-descripcion {
+            font-size: 0.95rem;
+            line-height: 1.6;
+            color: var(--texto-oscuro);
+        }
+
+        /* Pie de página */
+        .pie-pagina {
+            background: linear-gradient(to right, var(--tierra-oscura), var(--verde-volcan));
+            color: var(--blanco-roto);
+            padding: 5rem 1rem 3rem;
+            margin-top: 6rem;
+            text-align: center;
+            position: relative;
+            clip-path: polygon(0 10%, 100% 0, 100% 100%, 0 100%);
+        }
+
+        .pie-pagina::before {
+            content: '';
+            position: absolute;
+            top: -50px;
+            left: 0;
+            width: 100%;
+            height: 100px;
+            background: url('https://www.transparenttextures.com/patterns/old-wall.png');
+            opacity: 0.1;
+        }
+
+        .contenido-pie {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .redes-sociales {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .icono-red {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: var(--blanco-roto);
+            transition: all 0.3s ease;
+        }
+
+        .icono-red:hover {
+            background: var(--rojo-coral);
+            transform: translateY(-5px) rotate(10deg);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .derechos {
+            padding-top: 2rem;
+            border-top: 1px solid rgba(212, 175, 55, 0.2);
+            font-size: 0.9rem;
+            color: var(--dorado-maya);
+        }
+
+        .derechos p {
+            margin: 0.5rem 0;
+        }
+
+        /* Botón flotante */
+        .boton-flotante {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(to bottom right, var(--rojo-coral), var(--dorado-maya));
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            box-shadow: 0 5px 20px rgba(231, 76, 60, 0.5);
+            cursor: pointer;
+            z-index: 99;
+            transition: all 0.3s ease;
+            animation: flotar 2s ease-in-out infinite;
+        }
+
+        .boton-flotante:hover {
+            transform: scale(1.1) rotate(90deg);
+            box-shadow: 0 8px 25px rgba(231, 76, 60, 0.7);
+        }
+
+        /* Botones */
+        .boton-explorar {
+            background: linear-gradient(to right, var(--azul-anil), var(--verde-volcan));
+            color: var(--blanco-roto);
+            border: none;
+            padding: 0.8rem 1.8rem;
+            font-family: 'Marcellus SC', serif;
+            font-size: 1rem;
+            cursor: pointer;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.8rem;
+            box-shadow: 0 4px 15px rgba(26, 62, 114, 0.4);
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .boton-explorar::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to right, var(--rojo-coral), var(--dorado-maya));
+            transition: all 0.4s ease;
+            z-index: -1;
+        }
+
+        .boton-explorar:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(231, 76, 60, 0.4);
+        }
+
+        .boton-explorar:hover::before {
+            left: 0;
+        }
+
+        /* Animaciones al scroll */
+        .aparecer {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.8s ease;
+        }
+
+        .visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            z-index: 1000;
+            overflow-y: auto;
+            backdrop-filter: blur(5px);
+        }
+
+        .modal-contenido {
+            background: var(--blanco-roto);
+            margin: 5% auto;
+            padding: 3rem;
+            border-radius: 15px;
+            max-width: 800px;
+            width: 90%;
+            box-shadow: 0 10px 50px rgba(0, 0, 0, 0.5);
+            position: relative;
+            animation: aparecer 0.5s ease-out;
+            border: 2px solid var(--dorado-maya);
+        }
+
+        .cerrar-modal {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 2rem;
+            color: var(--rojo-coral);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .cerrar-modal:hover {
+            transform: rotate(90deg);
+            color: var(--azul-anil);
+        }
+
+        .modal-titulo {
+            font-family: 'Cinzel Decorative', cursive;
+            color: var(--azul-anil);
+            font-size: 2.2rem;
+            margin-bottom: 1.5rem;
+            text-align: center;
+            position: relative;
+        }
+
+        .modal-titulo::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 3px;
+            background: linear-gradient(to right, var(--azul-anil), var(--dorado-maya));
+        }
+
+        .modal-imagen {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin: 1.5rem 0;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .modal-texto {
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-galeria {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .galeria-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+
+        .galeria-item img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            margin-bottom: 0.5rem;
+        }
+
+        .galeria-item:hover img {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .descripcion-imagen {
+            text-align: center;
+            font-size: 0.9rem;
+            color: var(--azul-anil);
+            font-family: 'Marcellus SC', serif;
+            margin-top: 0.5rem;
+        }
+
+        /* Acordeón */
+        .acordeon {
+            margin: 2rem 0;
+        }
+
+        .acordeon-item {
+            margin-bottom: 1rem;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .acordeon-titulo {
+            background: linear-gradient(to right, var(--azul-anil), var(--verde-volcan));
+            color: white;
+            padding: 1.2rem 1.5rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-family: 'Marcellus SC', serif;
+            transition: all 0.3s ease;
+        }
+
+        .acordeon-titulo:hover {
+            background: linear-gradient(to right, var(--verde-volcan), var(--azul-anil));
+        }
+
+        .acordeon-titulo i {
+            transition: all 0.3s ease;
+        }
+
+        .acordeon-contenido {
+            background: white;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+
+        .acordeon-texto {
+            padding: 1.5rem;
+            line-height: 1.7;
+        }
+
+        .acordeon-item.activo .acordeon-titulo i {
+            transform: rotate(180deg);
+        }
+
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .titulo-principal {
+                font-size: 3.8rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero-cultura {
+                padding: 6rem 1rem 8rem;
+            }
+            
+            .titulo-principal {
+                font-size: 2.8rem;
+            }
+            
+            .subtitulo-hero {
+                font-size: 1.3rem;
+                padding: 0.8rem 1.5rem;
+            }
+            
+            .tradiciones-lista, .platos-grid, .artesanias-grid, .expresiones-grid, .calendario-festivo {
+                grid-template-columns: 1fr;
+            }
+            
+            .modal-contenido {
+                padding: 2rem 1.5rem;
+            }
+            
+            .modal-titulo {
+                font-size: 1.8rem;
+            }
+
+            .modal-galeria {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .titulo-principal {
+                font-size: 2.2rem;
+            }
+            
+            .subtitulo-hero {
+                font-size: 1rem;
+                padding: 0.6rem 1.2rem;
+            }
+            
+            .texto-intro {
+                padding: 1rem;
+            }
+            
+            .modal-contenido {
+                margin: 10% auto;
+                width: 95%;
+                padding: 1.5rem 1rem;
+            }
+            
+            .modal-imagen {
+                height: 200px;
+            }
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Old+Standard+TT:wght@400;700&family=Marcellus+SC&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <div class="textura-fondo"></div>
+    
+    <!-- Hero Section -->
+    <section class="hero-cultura">
+        <div class="hero-contenido">
+            <h1 class="titulo-principal">CULTURA SALVADOREÑA</h1>
+            <p class="subtitulo-hero">TRADICIONES, PATRIMONIO E IDENTIDAD</p>
+        </div>
+    </section>
+
+    <!-- Navegación -->
+    <nav class="navegacion">
+        <ul class="menu">
+            <li><a href="index.html" class="enlace-menu">Inicio</a></li>
+            <li><a href="epocas_historicas.html" class="enlace-menu">Épocas Históricas</a></li>
+            <li><a href="personajes_historicos.html" class="enlace-menu">Personajes Históricos</a></li>
+            <li><a href="cultura.html" class="enlace-menu">Cultura</a></li> <!-- Nuevo enlace -->
+        </ul>
+    </nav>
+
+    <!-- Contenido Principal -->
+    <main class="contenido-principal">
+        <!-- Sección introductoria -->
+        <section class="seccion-intro">
+            <h2 class="titulo-seccion">Nuestra Riqueza Cultural</h2>
+            <p class="texto-intro">La cultura de El Salvador es un vibrante mosaico de tradiciones indígenas, influencias coloniales y expresiones contemporáneas. Esta fusión única se manifiesta en cada aspecto de la vida salvadoreña: desde sus coloridas festividades y exquisita gastronomía hasta sus artesanías y expresiones artísticas. Explora con nosotros esta riqueza cultural que define la identidad nacional.</p>
+        </section>
+
+        <!-- Sección de categorías culturales -->
+        <section class="cultura-salvadorena aparecer">
+            <h2 class="titulo-seccion">Dimensiones de Nuestra Cultura</h2>
+            <p class="texto-intro">La cultura salvadoreña se expresa en múltiples dimensiones que reflejan nuestra historia y diversidad:</p>
+            
+            <div class="categorias-cultura">
+                <!-- Categoría 1 -->
+                <div class="categoria-item">
+                    <div class="categoria-imagen">
+                        <img src="https://static.wixstatic.com/media/4311ee_c1a727d943754712a015835f2f07dc44~mv2.jpg/v1/fill/w_880,h_505,al_c,q_85/4311ee_c1a727d943754712a015835f2f07dc44~mv2.jpg" alt="Tradiciones y Costumbres">
+                    </div>
+                    <div class="categoria-contenido">
+                        <div class="categoria-icono">
+                            <i class="fas fa-people-arrows"></i>
+                        </div>
+                        <h3 class="categoria-titulo">Tradiciones y Costumbres</h3>
+                        <p class="categoria-descripcion">Desde los rituales ancestrales hasta las celebraciones populares, las tradiciones salvadoreñas son un vivo reflejo de nuestra identidad mestiza, donde se fusionan elementos indígenas y españoles.</p>
+                        <a href="#tradiciones" class="categoria-enlace">Explorar <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                
+                <!-- Categoría 2 -->
+                <div class="categoria-item">
+                    <div class="categoria-imagen">
+                        <img src="https://503local.com/wp-content/uploads/2022/10/pupusas-comida.jpg" alt="Gastronomía">
+                    </div>
+                    <div class="categoria-contenido">
+                        <div class="categoria-icono">
+                            <i class="fas fa-utensils"></i>
+                        </div>
+                        <h3 class="categoria-titulo">Gastronomía</h3>
+                        <p class="categoria-descripcion">La cocina salvadoreña es un festín de sabores, colores y texturas. Platos como las pupusas, los tamales y los atoles son patrimonio cultural que nos conecta con nuestras raíces.</p>
+                        <a href="#gastronomia" class="categoria-enlace">Explorar <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                
+                <!-- Categoría 3 -->
+                <div class="categoria-item">
+                    <div class="categoria-imagen">
+                        <img src="https://i0.wp.com/suchitotoelsalvador.com/wp-content/uploads/2021/12/Artesanias-El-Salvador-CASA-DE-LA-ABUELA-Suchitoto-Miniaturas_2-scaled-1536x893-1.jpg?fit=1536%2C893&ssl=1" alt="Artesanías">
+                    </div>
+                    <div class="categoria-contenido">
+                        <div class="categoria-icono">
+                            <i class="fas fa-hands-helping"></i>
+                        </div>
+                        <h3 class="categoria-titulo">Artesanías</h3>
+                        <p class="categoria-descripcion">El talento artesanal salvadoreño se manifiesta en tejidos, cerámica, tallados y otras expresiones que preservan técnicas ancestrales y cuentan historias de nuestras comunidades.</p>
+                        <a href="#artesanias" class="categoria-enlace">Explorar <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección de tradiciones y costumbres -->
+        <section id="tradiciones" class="tradiciones-destacadas aparecer">
+            <h2 class="titulo-seccion">Tradiciones y Costumbres</h2>
+            <p class="texto-intro">Las tradiciones salvadoreñas son un puente entre el pasado y el presente, donde se mezclan creencias indígenas, influencias coloniales y expresiones contemporáneas:</p>
+            
+            <div class="tradiciones-lista">
+                <!-- Tradición 1 -->
+                <div class="tradicion-item">
+                    <div class="tradicion-cabecera">
+                        <div class="tradicion-icono">
+                            <i class="fas fa-mask"></i>
+                        </div>
+                        <h3 class="tradicion-titulo">Los Historiantes</h3>
+                    </div>
+                    <div class="tradicion-contenido">
+                        <p class="tradicion-descripcion">Representación teatral popular que recrea la lucha entre moros y cristianos durante la Reconquista española. Esta tradición, con más de 300 años de antigüedad, se mantiene viva en pueblos como Panchimalco y Texistepeque.</p>
+                        
+                        <div class="tradicion-detalles">
+                            <div class="tradicion-detalle">
+                                <div class="detalle-icono">
+                                    <i class="fas fa-calendar-alt"></i>
+                                </div>
+                                <p class="detalle-texto">Se celebra principalmente en noviembre, coincidiendo con las fiestas patronales</p>
+                            </div>
+                            <div class="tradicion-detalle">
+                                <div class="detalle-icono">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                </div>
+                                <p class="detalle-texto">Panchimalco, Texistepeque y otros pueblos del occidente del país</p>
+                            </div>
+                            <div class="tradicion-detalle">
+                                <div class="detalle-icono">
+                                    <i class="fas fa-info-circle"></i>
+                                </div>
+                                <p class="detalle-texto">Los participantes usan coloridos trajes y máscaras de madera tallada</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Tradición 2 -->
+                <div class="tradicion-item">
+                    <div class="tradicion-cabecera">
+                        <div class="tradicion-icono">
+                            <i class="fas fa-cross"></i>
+                        </div>
+                        <h3 class="tradicion-titulo">Las Bolas de Fuego</h3>
+                    </div>
+                    <div class="tradicion-contenido">
+                        <p class="tradicion-descripcion">Espectacular tradición que se realiza cada 31 de agosto en Nejapa, donde jóvenes del pueblo se lanzan bolas de fuego entre dos bandos. Esta práctica conmemora la erupción del volcán El Playón en 1658 y la lucha entre el bien y el mal.</p>
+                        
+                        <div class="tradicion-detalles">
+                            <div class="tradicion-detalle">
+                                <div class="detalle-icono">
+                                    <i class="fas fa-calendar-alt"></i>
+                                </div>
+                                <p class="detalle-texto">31 de agosto, víspera del día de San Jerónimo</p>
+                            </div>
+                            <div class="tradicion-detalle">
+                                <div class="detalle-icono">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                </div>
+                                <p class="detalle-texto">Nejapa, departamento de San Salvador</p>
+                            </div>
+                            <div class="tradicion-detalle">
+                                <div class="detalle-icono">
+                                    <i class="fas fa-info-circle"></i>
+                                </div>
+                                <p class="detalle-texto">Las bolas son hechas de trapos empapados en kerosene y alambre</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Tradición 3 -->
+                <div class="tradicion-item">
+                    <div class="tradicion-cabecera">
+                        <div class="tradicion-icono">
+                            <i class="fas fa-praying-hands"></i>
+                        </div>
+                        <h3 class="tradicion-titulo">Día de los Farolitos</h3>
+                    </div>
+                    <div class="tradicion-contenido">
+                        <p class="tradicion-descripcion">Encantadora tradición que ilumina las calles de Ahuachapán cada 7 de septiembre, víspera del nacimiento de la Virgen María. Los habitantes decoran sus casas con farolitos de colores hechos de papel de china y madera, creando un mágico espectáculo de luces.</p>
+                        
+                        <div class="tradicion-detalles">
+                            <div class="tradicion-detalle">
+                                <div class="detalle-icono">
+                                    <i class="fas fa-calendar-alt"></i>
+                                </div>
+                                <p class="detalle-texto">7 de septiembre, víspera de la Natividad de María</p>
+                            </div>
+                            <div class="tradicion-detalle">
+                                <div class="detalle-icono">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                </div>
+                                <p class="detalle-texto">Ahuachapán, departamento de Ahuachapán</p>
+                            </div>
+                            <div class="tradicion-detalle">
+                                <div class="detalle-icono">
+                                    <i class="fas fa-info-circle"></i>
+                                </div>
+                                <p class="detalle-texto">Los farolitos representan las antorchas que guiaron a José y María</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Acordeón con más tradiciones -->
+            <div class="acordeon">
+                <h3 style="text-align: center; margin: 2rem 0; color: var(--azul-anil); font-family: 'Marcellus SC', serif;">Más Tradiciones Salvadoreñas</h3>
+                
+                <!-- Acordeón 1 -->
+                <div class="acordeon-item">
+                    <div class="acordeon-titulo">
+                        <span>La Danza de los Chapetones</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="acordeon-contenido">
+                        <div class="acordeon-texto">
+                            <p>Representación satírica de los funcionarios españoles durante la colonia. Esta danza, originaria de Juayúa, muestra a personajes con máscaras blancas y trajes elegantes que bailan de manera cómica, criticando el poder colonial.</p>
+                            <p><strong>Lugar:</strong> Juayúa, departamento de Sonsonate</p>
+                            <p><strong>Época:</strong> Se presenta durante las fiestas patronales de enero</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Acordeón 2 -->
+                <div class="acordeon-item">
+                    <div class="acordeon-titulo">
+                        <span>El Torito Pinto</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="acordeon-contenido">
+                        <div class="acordeon-texto">
+                            <p>Danza tradicional donde un participante lleva una estructura con forma de toro decorada con colores vivos y espejos. El "torito" persigue a los espectadores al ritmo de la música, en una celebración que mezcla elementos indígenas y españoles.</p>
+                            <p><strong>Lugar:</strong> Todo el país, especialmente en el occidente</p>
+                            <p><strong>Significado:</strong> Representa la lucha entre el hombre y la naturaleza</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Acordeón 3 -->
+                <div class="acordeon-item">
+                    <div class="acordeon-titulo">
+                        <span>Los Talcigüines</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="acordeon-contenido">
+                        <div class="acordeon-texto">
+                            <p>Representación religiosa que se realiza el Lunes Santo en Texistepeque, donde hombres vestidos de rojo y con máscaras que personifican a los demonios azotan simbólicamente a los espectadores con correas de cuero, simbolizando las tentaciones.</p>
+                            <p><strong>Lugar:</strong> Texistepeque, departamento de Santa Ana</p>
+                            <p><strong>Origen:</strong> Tradición colonial con más de 400 años de antigüedad</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección de gastronomía -->
+        <section id="gastronomia" class="gastronomia-salvadorena aparecer">
+            <h2 class="titulo-seccion">Gastronomía Salvadoreña</h2>
+            <p class="texto-intro">La cocina salvadoreña es un delicioso reflejo de nuestra historia y diversidad cultural. Estos son algunos de los platos más emblemáticos:</p>
+            
+            <div class="platos-grid">
+                <!-- Plato 1 -->
+                <div class="plato-item">
+                    <div class="plato-imagen">
+                        <img src="https://recetasdecocina.elmundo.es/wp-content/uploads/2024/06/pupusas-salvadorenas.jpg" alt="Pupusas">
+                        <span class="plato-region">Nacional</span>
+                    </div>
+                    <div class="plato-contenido">
+                        <h3 class="plato-nombre">Pupusas</h3>
+                        <p class="plato-descripcion">Consideradas el plato nacional, son tortillas gruesas de maíz o arroz rellenas de queso, frijoles, chicharrón o loroco. Se acompañan con curtido (ensalada de repollo) y salsa de tomate.</p>
+                        
+                        <div class="plato-ingredientes">
+                            <p class="ingredientes-titulo">Ingredientes principales:</p>
+                            <div class="ingredientes-lista">
+                                <span class="ingrediente">Masa de maíz</span>
+                                <span class="ingrediente">Queso</span>
+                                <span class="ingrediente">Frijoles</span>
+                                <span class="ingrediente">Chicharrón</span>
+                                <span class="ingrediente">Loroco</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Plato 2 -->
+                <div class="plato-item">
+                    <div class="plato-imagen">
+                        <img src="https://www.196flavors.com/wp-content/uploads/2019/01/yuca-con-chicharron-1-FP.jpg" alt="Yuca con chicharrón">
+                        <span class="plato-region">Oriente</span>
+                    </div>
+                    <div class="plato-contenido">
+                        <h3 class="plato-nombre">Yuca con Chicharrón</h3>
+                        <p class="plato-descripcion">Plato típico de la zona oriental, consiste en yuca cocida acompañada de chicharrón de cerdo, ensalada de curtido y salsa de tomate. Especialmente popular los fines de semana.</p>
+                        
+                        <div class="plato-ingredientes">
+                            <p class="ingredientes-titulo">Ingredientes principales:</p>
+                            <div class="ingredientes-lista">
+                                <span class="ingrediente">Yuca</span>
+                                <span class="ingrediente">Chicharrón</span>
+                                <span class="ingrediente">Curtido</span>
+                                <span class="ingrediente">Salsa de tomate</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Plato 3 -->
+                <div class="plato-item">
+                    <div class="plato-imagen">
+                        <img src="https://delishglobe.com/wp-content/uploads/2025/01/Tamales-Pisques-Stuffed-Corn-Dough.png" alt="Tamales">
+                        <span class="plato-region">Nacional</span>
+                    </div>
+                    <div class="plato-contenido">
+                        <h3 class="plato-nombre">Tamales</h3>
+                        <p class="plato-descripcion">Preparación a base de masa de maíz rellena de pollo, cerdo o vegetales, envuelta en hojas de plátano o maíz. Existen variedades como los tamales de elote (dulces) y los pisques (con frijoles).</p>
+                        
+                        <div class="plato-ingredientes">
+                            <p class="ingredientes-titulo">Ingredientes principales:</p>
+                            <div class="ingredientes-lista">
+                                <span class="ingrediente">Masa de maíz</span>
+                                <span class="ingrediente">Pollo</span>
+                                <span class="ingrediente">Hojas de plátano</span>
+                                <span class="ingrediente">Especias</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Plato 4 -->
+                <div class="plato-item">
+                    <div class="plato-imagen">
+                        <img src="https://assets.unileversolutions.com/recipes-v2/247320.jpg" alt="Sopa de pata">
+                        <span class="plato-region">Occidente</span>
+                    </div>
+                    <div class="plato-contenido">
+                        <h3 class="plato-nombre">Sopa de Pata</h3>
+                        <p class="plato-descripcion">Sopa espesa hecha con patas de res, maíz, yuca, plátano maduro y tripas, sazonada con hierbas aromáticas. Especialmente consumida en Semana Santa y considerada un reconstituyente.</p>
+                        
+                        <div class="plato-ingredientes">
+                            <p class="ingredientes-titulo">Ingredientes principales:</p>
+                            <div class="ingredientes-lista">
+                                <span class="ingrediente">Patas de res</span>
+                                <span class="ingrediente">Maíz</span>
+                                <span class="ingrediente">Yuca</span>
+                                <span class="ingrediente">Plátano</span>
+                                <span class="ingrediente">Tripas</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Plato 5 -->
+                <div class="plato-item">
+                    <div class="plato-imagen">
+                        <img src="https://www.196flavors.com/wp-content/uploads/2020/09/pastelitos-salvadorenos-1-FP-500x375.jpeg" alt="Sopa de pata">
+                        <span class="plato-region">nacional</span>
+                    </div>
+                    <div class="plato-contenido">
+                        <h3 class="plato-nombre">Pasteles de carne</h3>
+                        <p class="plato-descripcion">Son un popular y delicioso antojito salvadoreño, ideales como entrada o para disfrutar en cualquier momento del día. Consisten en unas empanadas fritas con una masa crujiente y dorada, rellenas de un guiso sabroso y especiado. Se sirven tradicionalmente acompañados de "curtido" (una ensalada de repollo encurtido) y una salsa de tomate suave, lo que les da un contraste de sabores y texturas irresistible.</p>
+                        
+                        <div class="plato-ingredientes">
+                            <p class="ingredientes-titulo">Ingredientes principales:</p>
+                            <div class="ingredientes-lista">
+                                <span class="ingrediente">Masa</span>
+                                <span class="ingrediente">Relleno (Carne, Vejetales y Condimentos)</span>
+                                <span class="ingrediente">Curtido</span>
+                                <span class="ingrediente">Salsa de tomate</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Plato 6 -->
+                <div class="plato-item">
+                    <div class="plato-imagen">
+                        <img src="https://cdn-pro.elsalvador.com/wp-content/uploads/2021/09/Gallo-en-chicha.jpg" alt="Sopa de pata">
+                        <span class="plato-region">nacional</span>
+                    </div>
+                    <div class="plato-contenido">
+                        <h3 class="plato-nombre">Gallo en Chicha</h3>
+                        <p class="plato-descripcion">Es un platillo emblemático de la gastronomía salvadoreña, especialmente apreciado en festividades y reuniones familiares. Es un guiso agridulce y aromático que combina la carne tierna de gallina (o pollo) con un recado espeso y sabroso. </p>
+                        
+                        <div class="plato-ingredientes">
+                            <p class="ingredientes-titulo">Ingredientes principales:</p>
+                            <div class="ingredientes-lista">
+                                <span class="ingrediente">Gallina india o pollo</span>
+                                <span class="ingrediente">Chicha</span>
+                                <span class="ingrediente">Panela o atado de dulce</span>
+                                <span class="ingrediente">Vegetales</span>
+                                <span class="ingrediente">Frutas secas</span>
+                                <span class="ingrediente">Especias y condimentos</span>
+                                <span class="ingrediente">Masa de maíz (para espesar)</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Bebidas tradicionales -->
+            <div class="tradiciones-destacadas" style="margin-top: 4rem;">
+                <h3 class="titulo-seccion" style="font-size: 2rem;">Bebidas Tradicionales</h3>
+                
+                <div class="tradiciones-lista">
+                    <!-- Bebida 1 -->
+                    <div class="tradicion-item">
+                        <div class="tradicion-cabecera">
+                            <div class="tradicion-icono">
+                                <i class="fas fa-coffee"></i>
+                            </div>
+                            <h3 class="tradicion-titulo">Atoles</h3>
+                        </div>
+                        <div class="tradicion-contenido">
+                            <p class="tradicion-descripcion">Bebidas calientes a base de maíz, arroz o elote, endulzadas y aromatizadas con canela, vainilla o chocolate. Los más populares son el atol de elote (dulce) y el atol shuco (salado con frijoles).</p>
+                            
+                            <div class="tradicion-detalles">
+                                <div class="tradicion-detalle">
+                                    <div class="detalle-icono">
+                                        <i class="fas fa-info-circle"></i>
+                                    </div>
+                                    <p class="detalle-texto">El atol de elote es una bebida prehispánica que se consume especialmente en noviembre</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Bebida 2 -->
+                    <div class="tradicion-item">
+                        <div class="tradicion-cabecera">
+                            <div class="tradicion-icono">
+                                <i class="fas fa-glass-whiskey"></i>
+                            </div>
+                            <h3 class="tradicion-titulo">Chilate</h3>
+                        </div>
+                        <div class="tradicion-contenido">
+                            <p class="tradicion-descripcion">Bebida refrescante de origen pipil, hecha con cacao, maíz tostado, canela y achiote. Tradicionalmente se sirve en jícaras y se acompaña con nuegados (dulces de yuca).</p>
+                            
+                            <div class="tradicion-detalles">
+                                <div class="tradicion-detalle">
+                                    <div class="detalle-icono">
+                                        <i class="fas fa-map-marker-alt"></i>
+                                    </div>
+                                    <p class="detalle-texto">Especialmente popular en la zona central y occidental del país</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Bebida 3 -->
+                    <div class="tradicion-item">
+                        <div class="tradicion-cabecera">
+                            <div class="tradicion-icono">
+                                <i class="fas fa-cocktail"></i>
+                            </div>
+                            <h3 class="tradicion-titulo">Licores Artesanales</h3>
+                        </div>
+                        <div class="tradicion-contenido">
+                            <p class="tradicion-descripcion">El Salvador produce diversos licores artesanales como la chicha (fermentado de maíz o piña), el Tic Tac (aguardiente de caña con hierbas) y el rompopo (bebida cremosa a base de huevo y leche).</p>
+                            
+                            <div class="tradicion-detalles">
+                                <div class="tradicion-detalle">
+                                    <div class="detalle-icono">
+                                        <i class="fas fa-info-circle"></i>
+                                    </div>
+                                    <p class="detalle-texto">Muchos de estos licores tienen origen prehispánico o colonial</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección de artesanías -->
+        <section id="artesanias" class="artesanias-salvadorenas aparecer">
+            <h2 class="titulo-seccion">Artesanías Salvadoreñas</h2>
+            <p class="texto-intro">El talento artesanal de El Salvador se manifiesta en diversas técnicas y materiales que preservan tradiciones centenarias:</p>
+            
+            <div class="artesanias-grid">
+                <!-- Artesanía 1 -->
+                <div class="artesania-item">
+                    <div class="artesania-imagen">
+                        <img src="https://guanacos.com/wp-content/uploads/2022/11/Foto-7-1024x768.webp" alt="Cerámica de Ilobasco">
+                    </div>
+                    <div class="artesania-contenido">
+                        <h3 class="artesania-nombre">Cerámica de Ilobasco</h3>
+                        <p class="artesania-origen">Ilobasco, Cabañas</p>
+                        <p class="artesania-descripcion">Famosa por sus "sorpresas" (miniaturas dentro de miniaturas) y figuras coloridas que representan la vida cotidiana. Técnica que mezcla tradición indígena con influencia colonial.</p>
+                    </div>
+                </div>
+                
+                <!-- Artesanía 2 -->
+                <div class="artesania-item">
+                    <div class="artesania-imagen">
+                        <img src="https://3.bp.blogspot.com/-ej8FtqgLjgA/UF6U0-ZrLbI/AAAAAAAAAI0/pZnXBs706mI/s1600/68555864.jpg" alt="Textiles de Nahuizalco">
+                    </div>
+                    <div class="artesania-contenido">
+                        <h3 class="artesania-nombre">Textiles de Nahuizalco</h3>
+                        <p class="artesania-origen">Nahuizalco, Sonsonate</p>
+                        <p class="artesania-descripcion">Tejidos en telar de cintura con técnicas ancestrales, produciendo mantas, servilletas y prendas con diseños geométricos y colores naturales.</p>
+                    </div>
+                </div>
+                
+                <!-- Artesanía 3 -->
+                <div class="artesania-item">
+                    <div class="artesania-imagen">
+                        <img src="https://manosnicas.com/wp-content/uploads/2020/07/set-de-canastas-de-palma-para-cocina.jpg" alt="Artesanía de palma">
+                    </div>
+                    <div class="artesania-contenido">
+                        <h3 class="artesania-nombre">Artesanía de Palma</h3>
+                        <p class="artesania-origen">San Juan Talpa, La Paz</p>
+                        <p class="artesania-descripcion">Sombreros, petates y canastos tejidos con fibras de palma, una tradición que data de la época precolombina y que sigue siendo fuente de ingresos para muchas familias.</p>
+                    </div>
+                </div>
+                
+                <!-- Artesanía 4 -->
+                <div class="artesania-item">
+                    <div class="artesania-imagen">
+                        <img src="https://www.cultura.gob.sv/wp-content/uploads/2023/08/1U5A1985-1024x640.jpg" alt="Jarcia de San Sebastián">
+                    </div>
+                    <div class="artesania-contenido">
+                        <h3 class="artesania-nombre">Jarcia de San Sebastián</h3>
+                        <p class="artesania-origen">San Sebastián, San Vicente</p>
+                        <p class="artesania-descripcion">Coloridos tejidos de algodón en telares manuales que producen hamacas, manteles y colchas con vibrantes diseños geométricos, una tradición desde 1900.</p>
+                    </div>
+                </div>
+                
+                <!-- Artesanía 5 -->
+                <div class="artesania-item">
+                    <div class="artesania-imagen">
+                        <img src="https://craftencyclopedia.com/wp-content/uploads/2024/09/1.Artesania-en-madera-con-iconografia-del-arte-naif-del-municipio-de-La-Palma.-341-palabras.jpg" alt="Tallado en madera">
+                    </div>
+                    <div class="artesania-contenido">
+                        <h3 class="artesania-nombre">Tallado en Madera</h3>
+                        <p class="artesania-origen">La Palma, Chalatenango</p>
+                        <p class="artesania-descripcion">Famosos por sus coloridos diseños "naif" creados por Fernando Llort y sus seguidores, representando paisajes, animales y escenas rurales en madera pintada.</p>
+                    </div>
+                </div>
+                
+                <!-- Artesanía 6 -->
+                <div class="artesania-item">
+                    <div class="artesania-imagen">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSKWVrKULkWcpgmu8x8yuSU8NFW6JgGNb4BMA&s" alt="Metalistería">
+                    </div>
+                    <div class="artesania-contenido">
+                        <h3 class="artesania-nombre">Metalistería</h3>
+                        <p class="artesania-origen">Sonsonate y Santa Ana</p>
+                        <p class="artesania-descripcion">Elaboración de objetos decorativos y utilitarios en hierro forjado, aluminio y hojalata, incluyendo lámparas, muebles y esculturas con diseños tradicionales.</p>
+                    </div>
+                </div>
+
+                <!-- Artesanía 7 -->
+                <div class="artesania-item">
+                    <div class="artesania-imagen">
+                        <img src="https://www.radioformula.com.mx/u/fotografias/m/2023/7/20/f768x400-686006_729909_5050.jpg" alt="Metalistería">
+                    </div>
+                    <div class="artesania-contenido">
+                        <h3 class="artesania-nombre">Jícaras Labradas (Cestería de Jícaras)</h3>
+                        <p class="artesania-origen">La Palma, Chalatenango</p>
+                        <p class="artesania-descripcion">Esta es una artesanía muy particular de El Salvador, que utiliza el fruto de la jícara. Los artesanos vacían y secan las jícaras para luego tallar, grabar o pintar sobre su superficie intrincados diseños geométricos, florales o de escenas de la vida rural. </p>
+                    </div>
+                </div>
+
+                <!-- Artesanía 8 -->
+                <div class="artesania-item">
+                    <div class="artesania-imagen">
+                        <img src="https://www.laprensagrafica.com/export/sites/prensagrafica/img/2019/09/13/mar_0426_1.jpg_1102185208.jpg" alt="Metalistería">
+                    </div>
+                    <div class="artesania-contenido">
+                        <h3 class="artesania-nombre">Artesanía de Tule (Petates y otros)
+                        </h3>
+                        <p class="artesania-origen">Nahuizalco, Sonsonate</p>
+                        <p class="artesania-descripcion">El tule es una fibra vegetal que se utiliza para tejer una gran variedad de objetos, siendo los más conocidos los petates (esteras o alfombras tejidas a mano). Esta es una artesanía con raíces precolombinas y es fundamental en la cultura salvadoreña.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección de música y danza -->
+        <section class="musica-danza aparecer">
+            <h2 class="titulo-seccion">Música y Danza</h2>
+            <p class="texto-intro">Las expresiones musicales y dancísticas de El Salvador reflejan la mezcla de influencias indígenas, africanas y europeas:</p>
+            
+            <div class="expresiones-grid">
+                <!-- Expresión 1 -->
+                <div class="expresion-item">
+                    <div class="expresion-video">
+                        <iframe src="https://www.youtube.com/embed/TBTZ0fh9CIM" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                    </div>
+                    <div class="expresion-contenido">
+                        <h3 class="expresion-titulo">Xuc</h3>
+                        <p class="expresion-tipo">Baile folklórico</p>
+                        <p class="expresion-descripcion">Considerado el baile nacional, es una mezcla de vals europeo con ritmos locales. Se baila en parejas con trajes típicos al son del conjunto de pito, tambor y marimba.</p>
+                    </div>
+                </div>
+                
+                <!-- Expresión 2 -->
+                <div class="expresion-item">
+                    <div class="expresion-video">
+                        <iframe src="https://www.youtube.com/embed/D89_sWXeeq4" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                    </div>
+                    <div class="expresion-contenido">
+                        <h3 class="expresion-titulo">Marimba</h3>
+                        <p class="expresion-tipo">Instrumento musical</p>
+                        <p class="expresion-descripcion">Instrumento de percusión de origen africano adoptado en Centroamérica. La marimba salvadoreña tiene un sonido característico y es protagonista en fiestas patronales.</p>
+                    </div>
+                </div>
+                
+                <!-- Expresión 3 -->
+                <div class="expresion-item">
+                    <div class="expresion-video">
+                        <iframe src="https://www.youtube.com/embed/pbRI3jfBdsM" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                    </div>
+                    <div class="expresion-contenido">
+                        <h3 class="expresion-titulo">Cumbia Salvadoreña</h3>
+                        <p class="expresion-tipo">Género musical</p>
+                        <p class="expresion-descripcion">Adaptación local de la cumbia colombiana con influencias de otros ritmos centroamericanos. Grupos como Orquesta San Vicente y Hermanos Flores son íconos del género.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección de festividades -->
+        <section class="festividades-salvadorenas aparecer">
+            <h2 class="titulo-seccion">Festividades Importantes</h2>
+            <p class="texto-intro">El calendario salvadoreño está marcado por coloridas festividades que mezclan lo religioso y lo profano:</p>
+            
+            <div class="calendario-festivo">
+                <!-- Festividad 1 -->
+                <div class="festividad-item">
+                    <div class="festividad-fecha">1-7 agosto</div>
+                    <div class="festividad-imagen">
+                        <img src="https://elsalvador.travel/system/wp-content/uploads/2024/07/desfile-01.jpg" alt="Fiestas Agostinas">
+                    </div>
+                    <div class="festividad-contenido">
+                        <h3 class="festividad-nombre">Fiestas Agostinas</h3>
+                        <p class="festividad-lugar">San Salvador</p>
+                        <p class="festividad-descripcion">Celebración en honor al Divino Salvador del Mundo, patrono del país. Incluye procesiones, ferias, conciertos y la famosa "bajada" donde se representa el milagro de la Transfiguración.</p>
+                    </div>
+                </div>
+                
+                <!-- Festividad 2 -->
+                <div class="festividad-item">
+                    <div class="festividad-fecha">Febrero</div>
+                    <div class="festividad-imagen">
+                        <img src="https://cdn-pro.elsalvador.com/wp-content/uploads/2021/11/Carnaval-de-San-Miguel-042.jpg" alt="Carnaval de San Miguel">
+                    </div>
+                    <div class="festividad-contenido">
+                        <h3 class="festividad-nombre">Carnaval de San Miguel</h3>
+                        <p class="festividad-lugar">San Miguel</p>
+                        <p class="festividad-descripcion">El carnaval más grande del país, con desfiles de carrozas, comparsas, bandas musicales y bailes callejeros que atraen a miles de visitantes cada año.</p>
+                    </div>
+                </div>
+                
+                <!-- Festividad 3 -->
+                <div class="festividad-item">
+                    <div class="festividad-fecha">Marzo/abril</div>
+                    <div class="festividad-imagen">
+                        <img src="https://xpot.sv/wp-content/uploads/2025/02/semana-santa-1.jpg" alt="Semana Santa">
+                    </div>
+                    <div class="festividad-contenido">
+                        <h3 class="festividad-nombre">Semana Santa</h3>
+                        <p class="festividad-lugar">Todo el país</p>
+                        <p class="festividad-descripcion">Celebración religiosa con procesiones, alfombras de aserrín y flores, y representaciones de la Pasión. Izalco y Sonsonate son famosos por sus elaboradas tradiciones.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Pie de página -->
+    <footer class="pie-pagina">
+        <div class="contenido-pie">
+            <div class="redes-sociales">
+                <a href="#" class="icono-red"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" class="icono-red"><i class="fab fa-twitter"></i></a>
+                <a href="#" class="icono-red"><i class="fab fa-instagram"></i></a>
+                <a href="#" class="icono-red"><i class="fab fa-youtube"></i></a>
+            </div>
+            <div class="derechos">
+                <p>&copy; 2025 Cultura de El Salvador. Todos los derechos de propiedad intelectual e industrial reservados.</p>
+                <p>Producido y auspiciado por el Ministerio de Cultura de la República de El Salvador.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Botón flotante -->
+    <div class="boton-flotante" id="btnVolverArriba">
+        <i class="fas fa-arrow-up"></i>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Animaciones al hacer scroll
+            function animarAlScroll() {
+                const elementos = document.querySelectorAll('.aparecer');
+                
+                elementos.forEach(elemento => {
+                    const posicionElemento = elemento.getBoundingClientRect().top;
+                    const posicionPantalla = window.innerHeight / 1.2;
+                    
+                    if (posicionElemento < posicionPantalla) {
+                        elemento.classList.add('visible');
+                    }
+                });
+            }
+            
+            window.addEventListener('scroll', animarAlScroll);
+            animarAlScroll(); // Ejecutar al cargar
+            
+            // Botón volver arriba
+            const btnVolverArriba = document.getElementById('btnVolverArriba');
+            
+            window.addEventListener('scroll', function() {
+                if (window.pageYOffset > 300) {
+                    btnVolverArriba.style.display = 'flex';
+                } else {
+                    btnVolverArriba.style.display = 'none';
+                }
+            });
+            
+            btnVolverArriba.addEventListener('click', function() {
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            });
+            
+            // Acordeón
+            const acordeonItems = document.querySelectorAll('.acordeon-item');
+            
+            acordeonItems.forEach(item => {
+                const titulo = item.querySelector('.acordeon-titulo');
+                
+                titulo.addEventListener('click', () => {
+                    item.classList.toggle('activo');
+                    
+                    const contenido = item.querySelector('.acordeon-contenido');
+                    if (item.classList.contains('activo')) {
+                        contenido.style.maxHeight = contenido.scrollHeight + 'px';
+                    } else {
+                        contenido.style.maxHeight = '0';
+                    }
+                });
+            });
+            
+            // Efecto hover en enlaces
+            const enlacesCultura = document.querySelectorAll('.categoria-enlace');
+            
+            enlacesCultura.forEach(enlace => {
+                enlace.addEventListener('mouseenter', function() {
+                    this.querySelector('i').style.transform = 'translateX(5px)';
+                });
+                
+                enlace.addEventListener('mouseleave', function() {
+                    this.querySelector('i').style.transform = 'translateX(0)';
+                });
+            });
+        });
+    </script>
+</body>
+</html>

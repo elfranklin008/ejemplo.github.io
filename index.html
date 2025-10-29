@@ -1,0 +1,1617 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Historia de El Salvador - Tierra de Volcanes</title>
+<style>
+    :root {
+        --azul-anil: #1A3E72;
+        --blanco-roto: #F5F5F5;
+        --verde-volcan: #2E5A4A;
+        --dorado-maya: #D4AF37;
+        --rojo-coral: #E74C3C;
+        --tierra-oscura: #5C4D3D;
+        --texto-oscuro: #333333;
+        --texto-claro: #FFFFFF;
+    }
+
+    @keyframes latido {
+        0% { transform: scale(1); }
+        50% { transform: scale(1.05); }
+        100% { transform: scale(1); }
+    }
+
+    @keyframes flotar {
+        0% { transform: translateY(0px); }
+        50% { transform: translateY(-15px); }
+        100% { transform: translateY(0px); }
+    }
+
+    @keyframes aparecer {
+        from { opacity: 0; transform: translateY(30px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    body {
+        font-family: 'Old Standard TT', serif;
+        color: var(--texto-oscuro);
+        margin: 0;
+        padding: 0;
+        position: relative;
+        overflow-x: hidden;
+        line-height: 1.6;
+        scroll-behavior: smooth;
+        background-color: white;
+    }
+
+    /* Hero Section con imagen de fondo solo aquí */
+    .hero {
+        background: linear-gradient(rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)), 
+                    url('https://deih43ym53wif.cloudfront.net/large_mayan-pyramid-tazumal-el-salvador-shutterstock_1302181369.jpg_f72efcd375.jpg') center/cover no-repeat;
+        color: var(--dorado-maya);
+        text-align: center;
+        padding: 8rem 1rem 12rem;
+        position: relative;
+        clip-path: polygon(0 0, 100% 0, 100% 90%, 0 100%);
+        margin-bottom: 3rem;
+        overflow: hidden;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    }
+
+    .hero::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: radial-gradient(circle at center, transparent 0%, rgba(0,0,0,0.7) 100%);
+        z-index: 0;
+    }
+
+    .hero-contenido {
+        max-width: 800px;
+        margin: 0 auto;
+        animation: aparecer 1.5s ease-out;
+        position: relative;
+        z-index: 2;
+    }
+
+    .titulo-principal {
+        font-family: 'Cinzel Decorative', cursive;
+        font-size: 4.5rem;
+        margin: 0 0 1.5rem;
+        text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.7);
+        letter-spacing: 2px;
+        color: var(--dorado-maya);
+        position: relative;
+        display: inline-block;
+        animation: latido 4s infinite;
+    }
+
+    .titulo-principal::after {
+        content: '';
+        position: absolute;
+        bottom: -10px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 80%;
+        height: 3px;
+        background: linear-gradient(to right, transparent, var(--dorado-maya), transparent);
+    }
+
+    .subtitulo-hero {
+        font-family: 'Marcellus SC', serif;
+        font-size: 1.8rem;
+        font-style: italic;
+        color: var(--dorado-maya);
+        background: rgba(0, 0, 0, 0.6);
+        display: inline-block;
+        padding: 1rem 2rem;
+        border-radius: 50px;
+        border: 2px solid var(--dorado-maya);
+        position: relative;
+        backdrop-filter: blur(5px);
+        animation: flotar 3s ease-in-out infinite;
+    }
+
+    .subtitulo-hero::before, .subtitulo-hero::after {
+        content: '✧';
+        color: var(--dorado-maya);
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+    }
+
+    .subtitulo-hero::before { left: 10px; }
+    .subtitulo-hero::after { right: 10px; }
+
+    /* Línea de tiempo */
+    .linea-tiempo {
+        max-width: 900px;
+        margin: 4rem auto 0;
+        position: relative;
+        height: 80px;
+        background: rgba(0, 0, 0, 0.6);
+        border-radius: 50px;
+        padding: 0 20px;
+        backdrop-filter: blur(5px);
+        border: 2px solid var(--dorado-maya);
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+        transition: all 0.5s ease;
+    }
+
+    .linea-tiempo:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+    }
+
+    .linea {
+        position: absolute;
+        top: 50%;
+        left: 20px;
+        right: 20px;
+        height: 4px;
+        background: linear-gradient(to right, var(--azul-anil), var(--verde-volcan), var(--dorado-maya));
+        transform: translateY(-50%);
+        z-index: 1;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+    }
+
+    .marcador {
+        position: absolute;
+        top: 50%;
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        transform: translate(-50%, -50%);
+        z-index: 2;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        border: 3px solid var(--blanco-roto);
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+    }
+
+    .marcador::after {
+        content: '';
+        position: absolute;
+        width: 16px;
+        height: 16px;
+        background-color: var(--blanco-roto);
+        border-radius: 50%;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+    }
+
+    .marcador span {
+        position: absolute;
+        top: -50px;
+        left: 50%;
+        transform: translateX(-50%);
+        white-space: nowrap;
+        font-family: 'Marcellus SC', serif;
+        font-size: 1rem;
+        opacity: 0;
+        transition: all 0.3s ease;
+        background: var(--azul-anil);
+        color: var(--blanco-roto);
+        padding: 5px 15px;
+        border-radius: 20px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+    }
+
+    .marcador:hover {
+        transform: translate(-50%, -50%) scale(1.2);
+    }
+
+    .marcador:hover span {
+        opacity: 1;
+        top: -60px;
+    }
+
+    .precolombino { left: 15%; background-color: var(--azul-anil); }
+    .colonial { left: 50%; background-color: var(--verde-volcan); }
+    .moderno { left: 85%; background-color: var(--dorado-maya); }
+
+    /* Navegación */
+    .navegacion {
+        background: linear-gradient(to right, var(--azul-anil), var(--verde-volcan));
+        padding: 1.2rem 0;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        backdrop-filter: blur(5px);
+    }
+
+    .menu {
+        display: flex;
+        justify-content: center;
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+
+    .menu li {
+        margin: 0 1.2rem;
+        position: relative;
+    }
+
+    .enlace-menu {
+        color: var(--blanco-roto);
+        text-decoration: none;
+        font-family: 'Marcellus SC', serif;
+        font-size: 1.1rem;
+        letter-spacing: 1px;
+        padding: 0.6rem 1.2rem;
+        border-radius: 30px;
+        transition: all 0.3s ease;
+        position: relative;
+        display: inline-block;
+        overflow: hidden;
+    }
+
+    .enlace-menu::before {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 0;
+        height: 2px;
+        background-color: var(--dorado-maya);
+        transition: all 0.3s ease;
+    }
+
+    .enlace-menu:hover {
+        background: rgba(212, 175, 55, 0.2);
+        color: var(--dorado-maya);
+        transform: translateY(-3px);
+    }
+
+    .enlace-menu:hover::before {
+        width: 70%;
+    }
+
+    /* Contenido principal */
+    .contenido-principal {
+        max-width: 1200px;
+        margin: 3rem auto;
+        padding: 0 1.5rem;
+    }
+
+    .seccion {
+        background: white;
+        padding: 3rem;
+        border-radius: 15px;
+        margin-bottom: 4rem;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+        border: 1px solid var(--verde-volcan);
+        position: relative;
+        overflow: hidden;
+        transition: all 0.5s ease;
+    }
+
+    .seccion:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+    }
+
+    .seccion::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: url('https://www.transparenttextures.com/patterns/cream-paper.png');
+        opacity: 0.3;
+        z-index: -1;
+    }
+
+    .seccion::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 5px;
+        height: 0;
+        background: linear-gradient(to bottom, var(--rojo-coral), var(--dorado-maya));
+        transition: all 0.8s ease;
+    }
+
+    .seccion:hover::after {
+        height: 100%;
+    }
+
+    .titulo-seccion {
+        font-family: 'Cinzel Decorative', cursive;
+        color: var(--azul-anil);
+        font-size: 2.5rem;
+        margin-bottom: 2.5rem;
+        position: relative;
+        text-align: center;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+    }
+
+    .titulo-seccion::after {
+        content: '';
+        position: absolute;
+        bottom: -10px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 100px;
+        height: 3px;
+        background: linear-gradient(to right, var(--azul-anil), var(--dorado-maya));
+        transition: all 0.5s ease;
+    }
+
+    .seccion:hover .titulo-seccion::after {
+        width: 150px;
+        background: linear-gradient(to right, var(--rojo-coral), var(--dorado-maya));
+    }
+
+    .texto-historia {
+        font-size: 1.1rem;
+        margin-bottom: 1.8rem;
+        line-height: 1.8;
+        text-align: justify;
+        transition: all 0.5s ease;
+    }
+
+    .seccion:hover .texto-historia {
+        color: var(--texto-oscuro);
+    }
+
+    .cita-destacada {
+        background: linear-gradient(to right, transparent, rgba(26, 62, 114, 0.1), transparent);
+        border-left: 4px solid var(--azul-anil);
+        padding: 1.8rem;
+        margin: 2.5rem 0;
+        font-style: italic;
+        position: relative;
+        border-radius: 0 8px 8px 0;
+        transition: all 0.5s ease;
+    }
+
+    .seccion:hover .cita-destacada {
+        border-left-color: var(--rojo-coral);
+        background: linear-gradient(to right, transparent, rgba(231, 76, 60, 0.1), transparent);
+    }
+
+    .cita-destacada::before {
+        content: '"';
+        font-size: 5rem;
+        color: var(--azul-anil);
+        opacity: 0.1;
+        position: absolute;
+        top: -20px;
+        left: 10px;
+        font-family: 'Times New Roman', serif;
+        transition: all 0.5s ease;
+    }
+
+    .seccion:hover .cita-destacada::before {
+        color: var(--rojo-coral);
+    }
+
+    .cita-destacada p {
+        font-size: 1.3rem;
+        position: relative;
+        z-index: 2;
+    }
+
+    .cita-destacada cite {
+        display: block;
+        margin-top: 1.2rem;
+        font-weight: bold;
+        color: var(--azul-anil);
+        transition: all 0.5s ease;
+    }
+
+    .seccion:hover .cita-destacada cite {
+        color: var(--rojo-coral);
+    }
+
+    .boton-explorar {
+        background: linear-gradient(to right, var(--azul-anil), var(--verde-volcan));
+        color: var(--blanco-roto);
+        border: none;
+        padding: 1rem 2rem;
+        font-family: 'Marcellus SC', serif;
+        font-size: 1.1rem;
+        cursor: pointer;
+        border-radius: 50px;
+        transition: all 0.3s ease;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.8rem;
+        box-shadow: 0 4px 15px rgba(26, 62, 114, 0.4);
+        position: relative;
+        overflow: hidden;
+        z-index: 1;
+    }
+
+    .boton-explorar::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(to right, var(--rojo-coral), var(--dorado-maya));
+        transition: all 0.4s ease;
+        z-index: -1;
+    }
+
+    .boton-explorar:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 20px rgba(231, 76, 60, 0.4);
+    }
+
+    .boton-explorar:hover::before {
+        left: 0;
+    }
+
+    .boton-explorar i {
+        transition: all 0.3s ease;
+    }
+
+    .boton-explorar:hover i {
+        transform: translateX(5px);
+    }
+
+    .contenedor-imagen {
+        flex: 1;
+        min-width: 300px;
+        position: relative;
+        border-radius: 10px;
+        overflow: hidden;
+        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+        transition: all 0.5s ease;
+        border: 8px solid var(--blanco-roto);
+        transform-style: preserve-3d;
+        perspective: 1000px;
+    }
+
+    .contenedor-imagen::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(to bottom, transparent 60%, rgba(0,0,0,0.7) 100%);
+        z-index: 1;
+    }
+
+    .contenedor-imagen:hover {
+        transform: translateY(-8px) rotate(1deg);
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+    }
+
+    .contenedor-imagen img {
+        width: 100%;
+        height: auto;
+        display: block;
+        transition: transform 0.8s ease;
+    }
+
+    .contenedor-imagen:hover img {
+        transform: scale(1.1) rotate(0.5deg);
+    }
+
+    .leyenda-imagen {
+        position: absolute;
+        bottom: 20px;
+        right: 20px;
+        background: var(--azul-anil);
+        color: var(--blanco-roto);
+        padding: 0.8rem 1.5rem;
+        font-family: 'Marcellus SC', serif;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        border-radius: 30px;
+        z-index: 2;
+        transition: all 0.5s ease;
+        transform: translateY(20px);
+        opacity: 0;
+    }
+
+    .contenedor-imagen:hover .leyenda-imagen {
+        transform: translateY(0);
+        opacity: 1;
+    }
+
+    /* Sección de momentos clave */
+    .grid-momentos {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        gap: 2.5rem;
+        margin-top: 3rem;
+    }
+
+    .tarjeta-momento {
+        background-color: white;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+        transition: all 0.5s ease;
+        position: relative;
+        border-top: 6px solid var(--azul-anil);
+        transform: translateY(50px);
+        opacity: 0;
+    }
+
+    .tarjeta-momento.visible {
+        transform: translateY(0);
+        opacity: 1;
+    }
+
+    .tarjeta-momento:hover {
+        transform: translateY(-10px) scale(1.02);
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+    }
+
+    .tarjeta-momento[data-year="1524"] {
+        border-top-color: var(--verde-volcan);
+    }
+
+    .tarjeta-momento[data-year="1932"] {
+        border-top-color: var(--dorado-maya);
+    }
+
+    .encabezado-tarjeta {
+        padding: 1.8rem 1.8rem 1rem;
+        position: relative;
+        background: linear-gradient(to bottom, rgba(245, 245, 245, 0.9), rgba(245, 245, 245, 0.7));
+    }
+
+    .encabezado-tarjeta h3 {
+        margin: 0;
+        font-family: 'Cinzel Decorative', cursive;
+        color: var(--azul-anil);
+        font-size: 1.4rem;
+        min-height: 60px;
+        display: flex;
+        align-items: center;
+        transition: all 0.3s ease;
+    }
+
+    .tarjeta-momento:hover .encabezado-tarjeta h3 {
+        color: var(--rojo-coral);
+    }
+
+    .badge-anio {
+        position: absolute;
+        top: -20px;
+        right: 20px;
+        background-color: var(--azul-anil);
+        color: var(--blanco-roto);
+        width: 55px;
+        height: 55px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: 'Marcellus SC', serif;
+        font-size: 1rem;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        border: 3px solid var(--blanco-roto);
+        transform: rotate(10deg);
+        transition: all 0.3s ease;
+    }
+
+    .tarjeta-momento:hover .badge-anio {
+        transform: rotate(0deg) scale(1.1);
+    }
+
+    .tarjeta-momento[data-year="1524"] .badge-anio {
+        background-color: var(--verde-volcan);
+    }
+
+    .tarjeta-momento[data-year="1932"] .badge-anio {
+        background-color: var(--dorado-maya);
+        color: var(--texto-oscuro);
+    }
+
+    .tarjeta-momento p {
+        padding: 0 1.8rem 1.8rem;
+        margin: 0;
+        font-size: 0.95rem;
+        line-height: 1.7;
+        transition: all 0.3s ease;
+    }
+
+    .tarjeta-momento:hover p {
+        color: var(--texto-oscuro);
+    }
+
+    .pie-tarjeta {
+        padding: 1rem 1.8rem;
+        background: linear-gradient(to right, transparent, rgba(26, 62, 114, 0.05), transparent);
+        border-top: 1px solid rgba(26, 62, 114, 0.1);
+        text-align: center;
+    }
+
+    .enlace-saber-mas {
+        color: var(--azul-anil);
+        font-family: 'Marcellus SC', serif;
+        font-size: 0.95rem;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        transition: all 0.3s ease;
+        padding: 0.5rem 1rem;
+        border-radius: 30px;
+        border: 1px solid rgba(26, 62, 114, 0.3);
+        position: relative;
+        overflow: hidden;
+    }
+
+    .enlace-saber-mas::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(to right, transparent, rgba(231, 76, 60, 0.1), transparent);
+        transition: all 0.4s ease;
+    }
+
+    .enlace-saber-mas:hover {
+        color: var(--blanco-roto);
+        background: var(--rojo-coral);
+        box-shadow: 0 4px 15px rgba(231, 76, 60, 0.3);
+        border-color: var(--rojo-coral);
+    }
+
+    .enlace-saber-mas:hover::before {
+        left: 100%;
+    }
+
+    .enlace-saber-mas i {
+        transition: all 0.3s ease;
+    }
+
+    .enlace-saber-mas:hover i {
+        transform: rotate(360deg);
+    }
+
+    /* Línea de tiempo vertical */
+    .linea-tiempo-vertical {
+        position: relative;
+        max-width: 800px;
+        margin: 4rem auto;
+        padding-left: 50px;
+    }
+
+    .linea-vertical {
+        position: absolute;
+        left: 25px;
+        top: 0;
+        bottom: 0;
+        width: 4px;
+        background: linear-gradient(to bottom, var(--azul-anil), var(--verde-volcan), var(--dorado-maya));
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+    }
+
+    .evento-tiempo {
+        position: relative;
+        margin-bottom: 3rem;
+        padding: 1.5rem;
+        background: white;
+        border-radius: 10px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        transition: all 0.5s ease;
+        opacity: 0;
+        transform: translateX(-50px);
+    }
+
+    .evento-tiempo.visible {
+        opacity: 1;
+        transform: translateX(0);
+    }
+
+    .evento-tiempo::before {
+        content: '';
+        position: absolute;
+        left: -40px;
+        top: 30px;
+        width: 20px;
+        height: 20px;
+        border-radius: 50%;
+        background: var(--azul-anil);
+        border: 4px solid var(--blanco-roto);
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+        z-index: 2;
+    }
+
+    .evento-tiempo:hover {
+        transform: translateX(5px);
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+    }
+
+    .evento-tiempo:nth-child(2n)::before {
+        background: var(--verde-volcan);
+    }
+
+    .evento-tiempo:nth-child(3n)::before {
+        background: var(--dorado-maya);
+    }
+
+    .anio-evento {
+        font-family: 'Cinzel Decorative', cursive;
+        color: var(--rojo-coral);
+        font-size: 1.3rem;
+        margin-bottom: 0.5rem;
+    }
+
+    .titulo-evento {
+        font-family: 'Marcellus SC', serif;
+        color: var(--azul-anil);
+        font-size: 1.2rem;
+        margin-bottom: 1rem;
+    }
+
+    /* Pie de página */
+    .pie-pagina {
+        background: linear-gradient(to right, var(--tierra-oscura), var(--verde-volcan));
+        color: var(--blanco-roto);
+        padding: 5rem 1rem 3rem;
+        margin-top: 6rem;
+        text-align: center;
+        position: relative;
+        clip-path: polygon(0 10%, 100% 0, 100% 100%, 0 100%);
+    }
+
+    .pie-pagina::before {
+        content: '';
+        position: absolute;
+        top: -50px;
+        left: 0;
+        width: 100%;
+        height: 100px;
+        background: url('https://www.transparenttextures.com/patterns/old-wall.png');
+        opacity: 0.1;
+    }
+
+    .contenido-pie {
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+
+    .redes-sociales {
+        display: flex;
+        justify-content: center;
+        gap: 1.5rem;
+        margin: 2rem 0;
+    }
+
+    .icono-red {
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.1);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.5rem;
+        color: var(--blanco-roto);
+        transition: all 0.3s ease;
+    }
+
+    .icono-red:hover {
+        background: var(--rojo-coral);
+        transform: translateY(-5px) rotate(10deg);
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    }
+
+    .derechos {
+        padding-top: 2rem;
+        border-top: 1px solid rgba(212, 175, 55, 0.2);
+        font-size: 0.9rem;
+        color: var(--dorado-maya);
+    }
+
+    .derechos p {
+        margin: 0.5rem 0;
+    }
+
+    /* Botón flotante */
+    .boton-flotante {
+        position: fixed;
+        bottom: 30px;
+        right: 30px;
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        background: linear-gradient(to bottom right, var(--rojo-coral), var(--dorado-maya));
+        color: white;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.5rem;
+        box-shadow: 0 5px 20px rgba(231, 76, 60, 0.5);
+        cursor: pointer;
+        z-index: 99;
+        transition: all 0.3s ease;
+        animation: flotar 2s ease-in-out infinite;
+    }
+
+    .boton-flotante:hover {
+        transform: scale(1.1) rotate(90deg);
+        box-shadow: 0 8px 25px rgba(231, 76, 60, 0.7);
+    }
+
+    /* Modal */
+    .modal-historia {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(28, 40, 51, 0.95);
+        z-index: 1000;
+        align-items: center;
+        justify-content: center;
+        backdrop-filter: blur(5px);
+        opacity: 0;
+        transition: opacity 0.3s ease;
+    }
+
+    .modal-historia.mostrar {
+        opacity: 1;
+        display: flex;
+    }
+
+    .contenido-modal {
+        background-color: white;
+        padding: 3rem;
+        border-radius: 15px;
+        max-width: 800px;
+        width: 90%;
+        max-height: 80vh;
+        overflow-y: auto;
+        position: relative;
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
+        border: 10px solid var(--dorado-maya);
+        transform: scale(0.9);
+        transition: all 0.3s ease;
+    }
+
+    .modal-historia.mostrar .contenido-modal {
+        transform: scale(1);
+    }
+
+    .cerrar-modal {
+        position: absolute;
+        top: 20px;
+        right: 20px;
+        font-size: 1.8rem;
+        cursor: pointer;
+        color: var(--azul-anil);
+        transition: all 0.3s ease;
+        width: 40px;
+        height: 40px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+        background: rgba(245, 245, 245, 0.8);
+    }
+
+    .cerrar-modal:hover {
+        color: var(--rojo-coral);
+        background: rgba(231, 76, 60, 0.1);
+        transform: rotate(90deg);
+    }
+
+    .titulo-modal {
+        font-family: 'Cinzel Decorative', cursive;
+        color: var(--azul-anil);
+        margin-top: 0;
+        padding-bottom: 1rem;
+        border-bottom: 3px solid var(--dorado-maya);
+        font-size: 2.2rem;
+        text-align: center;
+        position: relative;
+    }
+
+    .titulo-modal::after {
+        content: '';
+        position: absolute;
+        bottom: -5px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 100px;
+        height: 3px;
+        background: linear-gradient(to right, var(--rojo-coral), var(--dorado-maya));
+    }
+
+    .cuerpo-modal {
+        margin-top: 2rem;
+        font-size: 1.1rem;
+        line-height: 1.8;
+    }
+
+    .cuerpo-modal p {
+        margin-bottom: 1.5rem;
+    }
+
+    .contenedor-imagen-modal {
+        margin: 2rem 0;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+        border-radius: 8px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    }
+
+    .contenedor-imagen-modal img {
+        max-width: 100%;
+        height: auto;
+        display: block;
+        transition: transform 0.8s ease;
+    }
+
+    .contenedor-imagen-modal:hover img {
+        transform: scale(1.05);
+    }
+
+    .descripcion-imagen {
+        margin-top: 1rem;
+        font-style: italic;
+        color: var(--verde-volcan);
+        font-size: 0.9rem;
+        text-align: center;
+    }
+    /* Responsive */
+    @media (max-width: 992px) {
+        .titulo-principal {
+            font-size: 3.8rem;
+        }
+        
+        .subtitulo-hero {
+            font-size: 1.5rem;
+        }
+        
+        .linea-tiempo {
+            height: 70px;
+        }
+        
+        .marcador {
+            width: 25px;
+            height: 25px;
+        }
+        
+        .menu li {
+            margin: 0 0.8rem;
+        }
+        
+        .enlace-menu {
+            font-size: 1rem;
+            padding: 0.5rem 1rem;
+        }
+        
+        .titulo-seccion {
+            font-size: 2.2rem;
+        }
+        
+        .seccion {
+            padding: 2rem;
+        }
+    }
+
+    @media (max-width: 768px) {
+        .hero {
+            padding: 6rem 1rem 8rem;
+            clip-path: polygon(0 0, 100% 0, 100% 95%, 0 100%);
+        }
+        
+        .titulo-principal {
+            font-size: 3rem;
+        }
+        
+        .subtitulo-hero {
+            font-size: 1.3rem;
+            padding: 0.8rem 1.5rem;
+        }
+        
+        .linea-tiempo {
+            height: 60px;
+            padding: 0 15px;
+        }
+        
+        .menu {
+            flex-wrap: wrap;
+        }
+        
+        .menu li {
+            margin: 0.3rem;
+        }
+        
+        .titulo-seccion {
+            font-size: 2rem;
+        }
+        
+        .grid-momentos {
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+
+        .audio-player {
+            bottom: 20px;
+            left: 20px;
+            right: 20px;
+            justify-content: center;
+        }
+    }
+
+    @media (max-width: 576px) {
+        .titulo-principal {
+            font-size: 2.5rem;
+        }
+        
+        .subtitulo-hero {
+            font-size: 1.1rem;
+            padding: 0.6rem 1.2rem;
+        }
+        
+        .linea-tiempo {
+            display: none;
+        }
+        
+        .menu {
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .menu li {
+            margin: 0.5rem 0;
+            width: 100%;
+            text-align: center;
+        }
+        
+        .enlace-menu {
+            display: block;
+            width: 100%;
+            box-sizing: border-box;
+        }
+        
+        .seccion {
+            padding: 1.5rem;
+        }
+        
+        .contenido-modal {
+            padding: 2rem 1.5rem;
+        }
+        
+        .titulo-modal {
+            font-size: 1.8rem;
+        }
+        
+        .boton-flotante {
+            width: 50px;
+            height: 50px;
+            font-size: 1.2rem;
+            bottom: 20px;
+            right: 20px;
+        }
+    }
+</style>
+
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Old+Standard+TT:wght@400;700&family=Marcellus+SC&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <div class="textura-fondo"></div>
+    
+    <!-- Hero Section con tu imagen personalizada -->
+    <section class="hero">
+        <div class="hero-contenido">
+            <h1 class="titulo-principal">HISTORIA DE EL SALVADOR</h1>
+            <p class="subtitulo-hero">DESCUBRE LOS SECRETOS DE LA TIERRA DE LOS VOLCANES</p>
+        </div>
+        
+        <div class="linea-tiempo">
+            <div class="linea"></div>
+            <div class="marcador precolombino" data-era="precolombino">
+                <span>Época Precolombina</span>
+            </div>
+            <div class="marcador colonial" data-era="colonial">
+                <span>Colonia</span>
+            </div>
+            <div class="marcador moderno" data-era="moderno">
+                <span>Época Moderna</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Navegación -->
+    <nav class="navegacion">
+        <ul class="menu">
+            <li><a href="index.html" class="enlace-menu">Inicio</a></li>
+            <li><a href="epocas_historicas.html" class="enlace-menu">Épocas Históricas</a></li>
+            <li><a href="personajes_historicos.html" class="enlace-menu">Personajes Históricos</a></li>
+            <li><a href="cultura.html" class="enlace-menu">Cultura</a></li>
+        </ul>
+    </nav>
+
+    <!-- contenido Principal -->
+    <main class="contenido-principal">
+        <section class="seccion">
+            <div style="display: flex; flex-wrap: wrap; gap: 3rem; align-items: center;">
+                <div style="flex: 1; min-width: 300px;">
+                    <h2 class="titulo-seccion">Bienvenidos a Nuestra Historia</h2>
+                    <p class="texto-historia">El Salvador, pequeño en territorio pero grande en historia, guarda entre sus volcanes y playas los secretos de civilizaciones ancestrales, luchas por la libertad y una cultura vibrante que perdura a través de los siglos. Desde los antiguos asentamientos pipiles hasta la moderna república, cada rincón de este país cuenta una historia fascinante.</p>
+                    
+                    <div class="cita-destacada">
+                        <p>"Un pueblo sin memoria histórica es un pueblo sin futuro. La historia no es simplemente el pasado, es la raíz de nuestro presente y la semilla de nuestro mañana."</p>
+                        <cite>- Monseñor Óscar Arnulfo Romero</cite>
+                    </div>
+                    
+                    <button class="boton-explorar">Explorar la Historia <i class="fas fa-arrow-right"></i></button>
+                </div>
+                
+                <div class="contenedor-imagen">
+                    <img src="https://cuentosdebarro.art.blog/wp-content/uploads/2020/05/entrada_historia-de-el-salvador_pintura-sobre-el-sitio-de-san-salvador.jpg">
+                    <div class="leyenda-imagen">La Batalla de Santa Rosa</div>
+                </div>
+            </div>
+        </section>
+        
+        <section class="seccion">
+            <h2 class="titulo-seccion">Momentos Clave</h2>
+            
+            <div class="grid-momentos">
+                <div class="tarjeta-momento" data-year="900">
+                    <div class="encabezado-tarjeta">
+                        <h3>Civilización Pipil</h3>
+                        <div class="badge-anio"><h5>900 d.C</h5></div>
+                    </div>
+                    <p>Los pipiles, grupo nahua relacionado con los aztecas, establecieron varios señoríos en el territorio salvadoreño, siendo el más importante el de Cuzcatlán. Desarrollaron una agricultura avanzada y construyeron importantes centros ceremoniales como Tazumal y Joya de Cerén.</p>
+                    <div class="pie-tarjeta">
+                        <span class="enlace-saber-mas">Saber más <i class="fas fa-book-open"></i></span>
+                    </div>
+                </div>
+                
+                <div class="tarjeta-momento" data-year="1524">
+                    <div class="encabezado-tarjeta">
+                        <h3>Conquista Española</h3>
+                        <div class="badge-anio">1524</div>
+                    </div>
+                    <p>Pedro de Alvarado inicia la conquista del territorio salvadoreño, enfrentando resistencia indígena liderada por Atlacatl. Para 1528, el territorio estaba bajo control español y se estableció la villa de San Salvador, dando inicio al período colonial.</p>
+                    <div class="pie-tarjeta">
+                        <span class="enlace-saber-mas">Saber más <i class="fas fa-book-open"></i></span>
+                    </div>
+                </div>
+                
+                <div class="tarjeta-momento" data-year="1932">
+                    <div class="encabezado-tarjeta">
+                        <h3>Levantamiento Campesino</h3>
+                        <div class="badge-anio">1932</div>
+                    </div>
+                    <p>El levantamiento indígena-campesino y su posterior represión (conocida como La Matanza) bajo el gobierno de Maximiliano Hernández Martínez marcaron un punto de inflexión en la historia social del país, con profundas consecuencias políticas.</p>
+                    <div class="pie-tarjeta">
+                        <span class="enlace-saber-mas">Saber más <i class="fas fa-book-open"></i></span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Línea de tiempo vertical -->
+        <section class="seccion">
+            <h2 class="titulo-seccion">Cronología Histórica</h2>
+            <p class="texto-historia">Un recorrido visual por los eventos más importantes que han dado forma a nuestra nación.</p>
+            
+            <div class="linea-tiempo-vertical">
+                <div class="linea-vertical"></div>
+                
+                <div class="evento-tiempo">
+                    <div class="anio-evento">900 d.C.</div>
+                    <h3 class="titulo-evento">Asentamientos Pipiles</h3>
+                    <p>Los pipiles, grupo nahua, se establecen en el territorio salvadoreño y fundan el Señorío de Cuzcatlán.</p>
+                    <img src="https://t3.ftcdn.net/jpg/03/22/35/24/360_F_322352484_H7hobNBMKKsgsOe8rtsd2DlXpxoQMR2U.jpg" alt="Ruinas pipiles" style="width:100%; margin-top:1rem; border-radius:8px;">
+                </div>
+                
+                <div class="evento-tiempo">
+                    <div class="anio-evento">1524</div>
+                    <h3 class="titulo-evento">Conquista Española</h3>
+                    <p>Pedro de Alvarado inicia la conquista del territorio, enfrentando resistencia indígena.</p>
+                    <img src="https://www.worldhistory.org/img/c/p/1200x900/16116.png" alt="Pedro de Alvarado" style="width:100%; margin-top:1rem; border-radius:8px;">
+                </div>
+                
+                <div class="evento-tiempo">
+                    <div class="anio-evento">1821</div>
+                    <h3 class="titulo-evento">Independencia</h3>
+                    <p>El 15 de septiembre, Centroamérica declara su independencia de España.</p>
+                    <img src="https://guanacos.com/wp-content/uploads/2022/09/GUANACOS-PROCERES-DE-EL-SALVADOR-1024x555.jpg" alt="Acta de Independencia" style="width:100%; margin-top:1rem; border-radius:8px;">
+                </div>
+                
+                <div class="evento-tiempo">
+                    <div class="anio-evento">1841</div>
+                    <h3 class="titulo-evento">República Independiente</h3>
+                    <p>El Salvador se convierte en república independiente tras la disolución de la Federación Centroamericana.</p>
+                    <img src="https://billiken.lat/wp-content/uploads/2024/10/bandera-el-salvador-FB.jpg" alt="Bandera de El Salvador" style="width:100%; margin-top:1rem; border-radius:8px;">
+                </div>
+                
+                <div class="evento-tiempo">
+                    <div class="anio-evento">1932</div>
+                    <h3 class="titulo-evento">Levantamiento Campesino</h3>
+                    <p>Sublevación indígena-campesina y su posterior represión conocida como La Matanza.</p>
+                    <img src="https://elfaro.net/get_img?ImageId=8537" alt="Levantamiento 1932" style="width:100%; margin-top:1rem; border-radius:8px;">
+                </div>
+                
+                <div class="evento-tiempo">
+                    <div class="anio-evento">1992</div>
+                    <h3 class="titulo-evento">Acuerdos de Paz</h3>
+                    <p>Firma de los acuerdos que ponen fin a 12 años de guerra civil.</p>
+                    <img src="https://www.laprensagrafica.com/__export/1737068585124/sites/prensagrafica/img/2025/01/16/acuerdos_de_paz.jpg_554688467.jpg" alt="Acuerdos de Paz" style="width:100%; margin-top:1rem; border-radius:8px;">
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Pie de página -->
+    <footer class="pie-pagina">
+        <div class="contenido-pie">
+            <div class="redes-sociales">
+                <a href="" class="icono-red"><i class="fab fa-facebook-f"></i></a>
+                <a href="" class="icono-red"><i class="fab fa-twitter"></i></a>
+                <a href="" class="icono-red"><i class="fab fa-instagram"></i></a>
+                <a href="" class="icono-red"><i class="fab fa-youtube"></i></a>
+            </div>
+            <div class="derechos">
+                <p>© 2025 Historia de El Salvador. Todos los derechos de propiedad intelectual e industrial reservados.</p>
+                <p>Producido y auspiciado por el Ministerio de Cultura de la República de El Salvador.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Botón flotante -->
+    <div class="boton-flotante" id="btnVolverArriba">
+        <i class="fas fa-arrow-up"></i>
+    </div>
+
+    <!-- Modal para la línea de tiempo -->
+    <div class="modal-historia" id="modalEra">
+        <div class="contenido-modal">
+            <span class="cerrar-modal">&times;</span>
+            <h2 class="titulo-modal">Época Precolombina</h2>
+            <div class="cuerpo-modal" id="cuerpoModal">
+                <p>Cargando información...</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal para "Explorar la Historia" -->
+    <div class="modal-historia" id="modalExplorar">
+        <div class="contenido-modal">
+            <span class="cerrar-modal">&times;</span>
+            <h2 class="titulo-modal">Explorando la Historia de El Salvador</h2>
+            <div class="cuerpo-modal" id="cuerpoModalExplorar">
+                <p>Esta sección te permite explorar los diferentes periodos históricos de El Salvador...</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Rotación de imágenes históricas
+            const imagenesHistoricas = [
+                {
+                    url: 'https://guanacos.com/wp-content/uploads/2023/10/GUANACOS-JOYA-DE-CEREN.jpg',
+                    caption: 'Joya de Cerén - La Pompeya de América'
+                },
+                {
+                    url: 'https://elsalvadorinfo.net/wp-content/uploads/2019/10/ruinas-tazumal-el-salvador.jpg',
+                    caption: 'Ruinas de Tazumal - Sitio arqueológico pipil'
+                },
+                {
+                    url: 'https://elsalvadorinfo.net/wp-content/uploads/2020/10/san-salvador-1880.jpg',
+                    caption: 'San Salvador en el siglo XIX'
+                },
+                {
+                    url: 'https://elsalvadorinfo.net/wp-content/uploads/2020/10/izalco-volcano-el-salvador.jpg',
+                    caption: 'Volcán de Izalco - El Faro del Pacífico'
+                },
+                {
+                    url: 'https://elsalvadorinfo.net/wp-content/uploads/2020/10/artesania-el-salvador.jpg',
+                    caption: 'Artesanía tradicional salvadoreña'
+                },
+                {
+                    url: 'https://elsalvadorinfo.net/wp-content/uploads/2020/10/fiestas-agostinas-el-salvador.jpg',
+                    caption: 'Fiestas Agostinas - Tradición cultural'
+                }
+            ];
+            
+            let indiceImagenActual = 0;
+            const imagenRotativa = document.getElementById('imagen-rotativa');
+            const leyendaImagen = document.querySelector('.leyenda-imagen');
+            
+            function rotarImagen() {
+                indiceImagenActual = (indiceImagenActual + 1) % imagenesHistoricas.length;
+                imagenRotativa.src = imagenesHistoricas[indiceImagenActual].url;
+                leyendaImagen.textContent = imagenesHistoricas[indiceImagenActual].caption;
+                
+                // Efecto de transición
+                imagenRotativa.style.opacity = 0;
+                setTimeout(() => {
+                    imagenRotativa.style.opacity = 1;
+                }, 300);
+            }
+            
+            // Rotar cada 5 segundos
+            setInterval(rotarImagen, 5000);
+            
+            // Interacción con la línea de tiempo
+            const marcadoresTiempo = document.querySelectorAll('.marcador');
+            const modalEra = document.getElementById('modalEra');
+            const modalExplorar = document.getElementById('modalExplorar');
+            const cuerpoModal = document.getElementById('cuerpoModal');
+            const cuerpoModalExplorar = document.getElementById('cuerpoModalExplorar');
+            const cerrarModales = document.querySelectorAll('.cerrar-modal');
+            
+            // Datos para el modal de épocas
+            const datosEra = {
+                precolombino: {
+                    titulo: 'Época Precolombina',
+                    contenido: `<p>Antes de la llegada de los españoles, el territorio salvadoreño estaba habitado principalmente por los pipiles, un grupo nahua relacionado con los aztecas, así como por lencas y mayas.</p>
+                             <p>Los pipiles establecieron varios señoríos, siendo el más importante el de Cuzcatlán. Desarrollaron una agricultura avanzada, con cultivos como el maíz, frijol y cacao, y construyeron importantes centros ceremoniales.</p>
+                             <div class="contenedor-imagen-modal">
+                                 <img src="https://www.visitcentroamerica.com/wp-content/uploads/2017/08/place-central-america-el-salvador-tazumal-archeology-01.jpg" alt="Ruinas precolombinas">
+                                 <p class="descripcion-imagen">Ruinas de Tazumal, sitio arqueológico pipil</p>
+                             </div>
+                             <p>Joya de Cerén, declarado Patrimonio de la Humanidad por la UNESCO, es un sitio arqueológico excepcional que muestra la vida cotidiana de los agricultores mayas alrededor del año 600 d.C., conservado bajo cenizas volcánicas.</p>
+                             <div class="contenedor-imagen-modal">
+                                 <img src="https://guanacos.com/wp-content/uploads/2023/10/GUANACOS-JOYA-DE-CEREN.jpg" alt="Joya de Cerén">
+                                 <p class="descripcion-imagen">Joya de Cerén, la Pompeya de América</p>
+                             </div>
+                             <p>La cultura pipil destacó por su organización social, su sistema de escritura y su calendario solar. Su legado sigue presente en muchas tradiciones salvadoreñas actuales.</p>`
+                },
+                colonial: {
+                    titulo: 'Período Colonial',
+                    contenido: `<p>La conquista española inició en 1524 bajo el mando de Pedro de Alvarado, encontrando resistencia liderada por el cacique Atlacatl. Para 1528, el territorio estaba bajo control español.</p>
+                             <div class="contenedor-imagen-modal">
+                                 <img src="https://elborrachoabstemio.wordpress.com/wp-content/uploads/2020/11/antiguo-mapa-de-centro-america.jpeg" alt="Mapa colonial">
+                                 <p class="descripcion-imagen">Mapa de El Salvador durante el período colonial</p>
+                             </div>
+                             <p>Durante la colonia, El Salvador formó parte de la Capitanía General de Guatemala. La economía se basó en el cultivo del añil, un tinte azul muy valorado en Europa.</p>
+                             <div class="contenedor-imagen-modal">
+                                 <img src="https://forbescentroamerica.com/_next/image?url=https%3A%2F%2Fcdn.forbescentroamerica.com%2F2020%2F12%2FSuchitoto-pueblo-colonial-El-Salvador-e1608765761708.jpg&w=1920&q=75" alt="Iglesia colonial">
+                                 <p class="descripcion-imagen">Arquitectura colonial en Suchitoto</p>
+                             </div>
+                             <p>La sociedad colonial era estratificada, con españoles peninsulares en la cúspide, seguidos por criollos, mestizos, indígenas y esclavos africanos. La evangelización católica transformó las creencias religiosas indígenas.</p>
+                             <p>Este período dejó un importante legado arquitectónico y cultural que aún puede apreciarse en ciudades como Suchitoto y en muchas tradiciones religiosas del país.</p>`
+                },
+                moderno: {
+                    titulo: 'Época Moderna',
+                    contenido: `<p>El siglo XX comenzó con el dominio de la "oligarquía cafetalera" y tensiones sociales que llevaron al levantamiento campesino de 1932, brutalmente reprimido bajo el gobierno de Maximiliano Hernández Martínez.</p>
+                             <div class="contenedor-imagen-modal">
+                                 <img src="https://www.lajornadamorelos.mx/wp-content/uploads/2024/05/IMG_2386.jpeg">
+                                 <p class="descripcion-imagen">Levantamiento campesino de 1932</p>
+                             </div>
+                             <p>La segunda mitad del siglo vio crecientes tensiones políticas que desembocaron en la guerra civil (1980-1992), con la participación de grupos guerrilleros como el FMLN y graves violaciones a derechos humanos.</p>
+                             <div class="contenedor-imagen-modal">
+                                 <img src="https://historyblog538930756.wordpress.com/wp-content/uploads/2020/12/arton25552.jpg?w=960" alt="Guerra civil">
+                                 <p class="descripcion-imagen">Período de la guerra civil</p>
+                             </div>
+                             <p>Los Acuerdos de Paz de 1992 marcaron el inicio de una nueva era democrática, aunque con desafíos persistentes de desigualdad, migración y violencia.</p>
+                             <div class="contenedor-imagen-modal">
+                                 <center><img src="https://ultimahora.sv/wp-content/uploads/2018/01/Acuerdo160117.jpg" alt="Acuerdos de paz"></center>
+                                 <p class="descripcion-imagen">Firma de los Acuerdos de Paz en 1992</p>
+                             </div>
+                             <p>En el siglo XXI, El Salvador ha enfrentado nuevos retos como la violencia pandilleril, pero también ha logrado avances significativos en desarrollo humano y estabilidad política.</p>`
+                }
+            };
+            
+            // Datos para el modal de explorar
+            const datosExplorar = {
+            titulo: "Explorando la Historia de El Salvador",
+            contenido: `<p>El Salvador, pequeño en territorio pero inmenso en historia, alberga desde civilizaciones ancestrales hasta la modernidad. A través de este recorrido, descubrirás los eventos, personajes y transformaciones que han forjado su identidad única.</p>
+                                <ul>
+                                    <strong>Explorar los eventos más importantes:</strong>
+                                    Nuestra historia se define por hitos cruciales: desde la conquista e independencia, el auge del añil y café, hasta la Guerra Civil y los Acuerdos de Paz.</li>
+                                    <p><strong>Descubrir personajes clave:</strong>
+                                    Conoce a las figuras que moldearon la nación, desde líderes ancestrales hasta próceres, caudillos y figuras como Monseñor Romero.</p>
+                                    <p><strong>Entender cómo se ha formado la identidad salvadoreña:</strong>
+                                    Una identidad forjada por la mezcla de culturas, profundas luchas sociales y la resiliencia de su gente ante los desafíos a lo largo de los siglos.</p>
+                                </ul>
+                                <div class="contenedor-imagen-modal">
+                                    <img src="https://media.istockphoto.com/id/1370699191/es/vector/mapa-f%C3%ADsico-altamente-detallado-de-el-salvador.jpg?s=612x612&w=0&k=20&c=p9u-Yb5oGjgiOKgOE03ALxB0XYKPD_BLQ9EOJdC8jSc=" alt="Mapa de El Salvador">
+                                    <p class="descripcion-imagen">El Salvador, pequeño en territorio pero grande en historia</p>
+                                </div>
+                                <p>Te invitamos a sumergirte en cada capítulo de este fascinante relato. Viaja a través del tiempo y explora en detalle las épocas que han marcado el destino de El Salvador. Descubre los cimientos de una nación resiliente, rica en cultura y con un espíritu que perdura, desvelando cada etapa de su rica historia.</p>`
+                };
+            
+            // Información detallada para cada tarjeta de momento clave
+            const infoMomentosClave = {
+                "900": {
+                    titulo: "Civilización Pipil",
+                    contenido: `<p>Los pipiles fueron un pueblo nahua que llegó a El Salvador alrededor del siglo X d.C., estableciendo varios señoríos en el territorio. El más importante fue el Señorío de Cuzcatlán, que abarcaba gran parte del centro y occidente del país actual.</p>
+                             <div class="contenedor-imagen-modal">
+                                 <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9b/ES_Tazumal_06_2011_2236.jpg/1280px-ES_Tazumal_06_2011_2236.jpg" alt="Ruinas de Tazumal">
+                                 <p class="descripcion-imagen">Ruinas de Tazumal, importante sitio arqueológico pipil</p>
+                             </div>
+                             <p>Los pipiles desarrollaron una sociedad agrícola avanzada, con cultivos como maíz, frijol, cacao y algodón. Su organización política se basaba en ciudades-estado gobernadas por un tlatoani (gobernante).</p>
+                             <p>Entre sus principales centros ceremoniales destacan:</p>
+                             <ul>
+                                 <li>Joya de Cerén (Patrimonio de la Humanidad por la UNESCO)</li>
+                                 <li>Tazumal (el sitio arqueológico más grande del país)</li>
+                                 <li>Cihuatan (importante centro ceremonial)</li>
+                             </ul>
+                             <p>La cultura pipil influyó profundamente en la identidad salvadoreña, dejando legados en el idioma (muchas palabras en náhuat se usan hoy), la gastronomía (como el atol shuco) y tradiciones artesanales.</p>`
+                },
+                "1524": {
+                    titulo: "Conquista Española",
+                    contenido: `<p>La conquista española de El Salvador comenzó en 1524 bajo el mando de Pedro de Alvarado, quien encontró feroz resistencia indígena liderada por el cacique Atlacatl. La conquista se completó en 1528 con la fundación de la villa de San Salvador.</p>
+                             <div class="contenedor-imagen-modal">
+                                 <center><img src="https://www.cervantesvirtual.com/images/portales/cristobal_colon/graf/mapas/03-mapa_de_los_cuatro_viajes_de_cristobal_colon_s.jpg" alt="Mapa de la conquista"></center>
+                                 <p class="descripcion-imagen">Mapa que muestra las rutas de la conquista española</p>
+                             </div>
+                             <p>El período colonial trajo consigo:</p>
+                             <ul>
+                                 <li>La imposición del sistema de encomiendas</li>
+                                 <li>La evangelización católica</li>
+                                 <li>El desarrollo de la economía basada en el añil</li>
+                                 <li>La mezcla racial y cultural entre españoles, indígenas y africanos</li>
+                             </ul>
+                             <p>Durante este período, El Salvador formó parte de la Capitanía General de Guatemala. La sociedad colonial era profundamente desigual, con españoles peninsulares en la cúspide y la población indígena en la base.</p>
+                             <div class="contenedor-imagen-modal">
+                                 <img src="https://xpot.sv/wp-content/uploads/2025/03/Ed-82-turismo-Colonial-02-1024x683.jpg" alt="Arquitectura colonial">
+                                 <p class="descripcion-imagen">Arquitectura colonial en Suchitoto</p>
+                             </div>
+                             <p>El legado colonial incluye el idioma español, la religión católica y un importante patrimonio arquitectónico que aún puede apreciarse en ciudades como Suchitoto, Santa Ana y San Vicente.</p>`
+                },
+                "1932": {
+                    titulo: "Levantamiento Campesino de 1932",
+                    contenido: `<p>El levantamiento campesino de 1932, conocido como "La Matanza", fue un punto de inflexión en la historia social de El Salvador. Fue una rebelión indígena-campesina que fue brutalmente reprimida por el gobierno del General Maximiliano Hernández Martínez.</p>
+                             <div class="contenedor-imagen-modal">
+                                 <center><img src="https://upload.wikimedia.org/wikipedia/commons/8/8e/Jose_calderon_sol.jpg" alt="Levantamiento de 1932"></center>
+                                 <p class="descripcion-imagen">Imágenes del levantamiento campesino de 1932</p>
+                             </div>
+                             <p>Causas del levantamiento:</p>
+                             <ul>
+                                 <li>Profundas desigualdades sociales</li>
+                                 <li>Caída de los precios del café durante la Gran Depresión</li>
+                                 <li>Represión de organizaciones campesinas</li>
+                                 <li>Influencia de ideas comunistas</li>
+                             </ul>
+                             <p>Consecuencias:</p>
+                                 <ul>
+                                     <li>Más de 25,000 muertos (principalmente indígenas)</li>
+                                     <li>Prohibición del Partido Comunista</li>
+                                     <li>Inicio de décadas de gobiernos militares</li>
+                                     <li>Pérdida de muchas tradiciones indígenas</li>
+                                 </ul>
+                             <p>Este evento marcó profundamente la memoria histórica del país y tuvo consecuencias políticas que se extendieron hasta la guerra civil de los años 80.</p>`
+                }
+            };
+            
+            // Eventos para los marcadores de la línea de tiempo
+            marcadoresTiempo.forEach(marcador => {
+                marcador.addEventListener('click', function() {
+                    const era = this.getAttribute('data-era');
+                    document.querySelector('#modalEra .titulo-modal').textContent = datosEra[era].titulo;
+                    document.querySelector('#modalEra .cuerpo-modal').innerHTML = datosEra[era].contenido;
+                    
+                    // Animación de aparición del modal
+                    modalEra.classList.add('mostrar');
+                    document.body.style.overflow = 'hidden';
+                });
+            });
+            
+            // Evento para el botón "Explorar la Historia"
+            document.querySelector('.boton-explorar').addEventListener('click', function() {
+                document.querySelector('#modalExplorar .titulo-modal').textContent = datosExplorar.titulo;
+                document.querySelector('#modalExplorar .cuerpo-modal').innerHTML = datosExplorar.contenido;
+                
+                // Animación de aparición del modal
+                modalExplorar.classList.add('mostrar');
+                document.body.style.overflow = 'hidden';
+            });
+            
+            // Eventos para los botones "Saber más" en las tarjetas
+            document.querySelectorAll('.enlace-saber-mas').forEach(boton => {
+                boton.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    const tarjeta = this.closest('.tarjeta-momento');
+                    const anio = tarjeta.getAttribute('data-year');
+                    
+                    if (infoMomentosClave[anio]) {
+                        document.querySelector('#modalEra .titulo-modal').textContent = infoMomentosClave[anio].titulo;
+                        document.querySelector('#modalEra .cuerpo-modal').innerHTML = infoMomentosClave[anio].contenido;
+                        
+                        // Animación de aparición del modal
+                        modalEra.classList.add('mostrar');
+                        document.body.style.overflow = 'hidden';
+                    }
+                });
+            });
+            
+            // Cerrar modales
+            cerrarModales.forEach(cerrar => {
+                cerrar.addEventListener('click', function() {
+                    document.querySelectorAll('.modal-historia').forEach(modal => {
+                        modal.classList.remove('mostrar');
+                    });
+                    document.body.style.overflow = 'auto';
+                });
+            });
+            
+            window.addEventListener('click', function(event) {
+                if (event.target.classList.contains('modal-historia')) {
+                    document.querySelectorAll('.modal-historia').forEach(modal => {
+                        modal.classList.remove('mostrar');
+                    });
+                    document.body.style.overflow = 'auto';
+                }
+            });
+            
+            // Efecto de desplazamiento suave para los enlaces de navegación
+             document.addEventListener('DOMContentLoaded', function() {
+                enlace.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const seccionId = this.getAttribute('data-section');
+                    const seccionObjetivo = document.querySelector(`.${seccionId}-section`);
+                    
+                    if (seccionObjetivo) {
+                        window.scrollTo({
+                            top: seccionObjetivo.offsetTop - 100,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+            
+            // Animación de aparición al hacer scroll
+            function animarAlScroll() {
+                const tarjetasMomento = document.querySelectorAll('.tarjeta-momento');
+                const eventosTiempo = document.querySelectorAll('.evento-tiempo');
+                
+                function verificarElementos(elementos) {
+                    elementos.forEach(elemento => {
+                        const posicionElemento = elemento.getBoundingClientRect().top;
+                        const posicionPantalla = window.innerHeight / 1.3;
+                        
+                        if (posicionElemento < posicionPantalla) {
+                            elemento.classList.add('visible');
+                        }
+                    });
+                }
+                
+                verificarElementos(tarjetasMomento);
+                verificarElementos(eventosTiempo);
+            }
+            
+            window.addEventListener('scroll', animarAlScroll);
+            animarAlScroll(); // Verificar al cargar la página
+            
+            // Botón flotante para volver arriba
+            const btnVolverArriba = document.getElementById('btnVolverArriba');
+            
+            window.addEventListener('scroll', function() {
+                if (window.pageYOffset > 300) {
+                    btnVolverArriba.style.display = 'flex';
+                } else {
+                    btnVolverArriba.style.display = 'none';
+                }
+            });
+            
+            btnVolverArriba.addEventListener('click', function() {
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,1853 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personajes Históricos de El Salvador | Héroes y Figuras Nacionales</title>
+    <style>
+        :root {
+            --azul-anil: #1A3E72;
+            --blanco-roto: #F5F5F5;
+            --verde-volcan: #2E5A4A;
+            --dorado-maya: #D4AF37;
+            --rojo-coral: #E74C3C;
+            --tierra-oscura: #5C4D3D;
+            --texto-oscuro: #333333;
+            --texto-claro: #FFFFFF;
+            --morado-indigena: #5D3F6A;
+            --cafe-colonial: #8B5A2B;
+            --azul-independencia: #1E5F8C;
+            --gris-moderno: #6D7B8D;
+        }
+
+        @keyframes flotar {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+            100% { transform: translateY(0px); }
+        }
+
+        @keyframes latido {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes brillo {
+            0% { box-shadow: 0 0 10px rgba(212, 175, 55, 0.5); }
+            50% { box-shadow: 0 0 30px rgba(212, 175, 55, 0.9); }
+            100% { box-shadow: 0 0 10px rgba(212, 175, 55, 0.5); }
+        }
+
+        @keyframes aparecer {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes rotar {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        body {
+            font-family: 'Old Standard TT', serif;
+            color: var(--texto-oscuro);
+            margin: 0;
+            padding: 0;
+            position: relative;
+            overflow-x: hidden;
+            line-height: 1.6;
+            scroll-behavior: smooth;
+            background-color: var(--blanco-roto);
+            background-image: url('https://www.transparenttextures.com/patterns/cream-paper.png');
+        }
+
+        .textura-fondo {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('https://www.transparenttextures.com/patterns/old-map.png');
+            opacity: 0.1;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        /* Hero Section */
+        .hero-personajes {
+            background: linear-gradient(135deg, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)), 
+                        url('https://deih43ym53wif.cloudfront.net/large_mayan-pyramid-tazumal-el-salvador-shutterstock_1302181369.jpg_f72efcd375.jpg') center/cover no-repeat;
+            color: var(--dorado-maya);
+            text-align: center;
+            padding: 8rem 1rem 12rem;
+            position: relative;
+            clip-path: polygon(0 0, 100% 0, 100% 90%, 0 100%);
+            margin-bottom: 5rem;
+            overflow: hidden;
+        }
+
+        .hero-personajes::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at center, transparent 0%, rgba(0,0,0,0.7) 100%);
+            z-index: 0;
+        }
+
+        .hero-contenido {
+            max-width: 800px;
+            margin: 0 auto;
+            animation: aparecer 1.5s ease-out;
+            position: relative;
+            z-index: 2;
+        }
+
+        .titulo-principal {
+            font-family: 'Cinzel Decorative', cursive;
+            font-size: 4.5rem;
+            margin: 0 0 1.5rem;
+            text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.7);
+            letter-spacing: 2px;
+            color: var(--dorado-maya);
+            position: relative;
+            display: inline-block;
+            animation: latido 4s infinite;
+        }
+
+        .titulo-principal::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80%;
+            height: 3px;
+            background: linear-gradient(to right, transparent, var(--dorado-maya), transparent);
+        }
+
+        .subtitulo-hero {
+            font-family: 'Marcellus SC', serif;
+            font-size: 1.8rem;
+            font-style: italic;
+            color: var(--dorado-maya);
+            background: rgba(0, 0, 0, 0.6);
+            display: inline-block;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            border: 2px solid var(--dorado-maya);
+            position: relative;
+            backdrop-filter: blur(5px);
+            animation: flotar 3s ease-in-out infinite;
+        }
+
+        .subtitulo-hero::before, .subtitulo-hero::after {
+            content: '✧';
+            color: var(--dorado-maya);
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+
+        .subtitulo-hero::before { left: 10px; }
+        .subtitulo-hero::after { right: 10px; }
+
+        /* Navegación */
+        .navegacion {
+            background: linear-gradient(to right, var(--azul-anil), var(--verde-volcan));
+            padding: 1.2rem 0;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(5px);
+        }
+
+        .menu {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .menu li {
+            margin: 0 1.2rem;
+            position: relative;
+        }
+
+        .enlace-menu {
+            color: var(--blanco-roto);
+            text-decoration: none;
+            font-family: 'Marcellus SC', serif;
+            font-size: 1.1rem;
+            letter-spacing: 1px;
+            padding: 0.6rem 1.2rem;
+            border-radius: 30px;
+            transition: all 0.3s ease;
+            position: relative;
+            display: inline-block;
+            overflow: hidden;
+        }
+
+        .enlace-menu::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 2px;
+            background-color: var(--dorado-maya);
+            transition: all 0.3s ease;
+        }
+
+        .enlace-menu:hover {
+            background: rgba(212, 175, 55, 0.2);
+            color: var(--dorado-maya);
+            transform: translateY(-3px);
+        }
+
+        .enlace-menu:hover::before {
+            width: 70%;
+        }
+
+        /* Contenido principal */
+        .contenido-principal {
+            max-width: 1200px;
+            margin: 3rem auto;
+            padding: 0 1.5rem;
+        }
+
+        /* Sección introductoria */
+        .seccion-intro {
+            text-align: center;
+            margin-bottom: 5rem;
+            position: relative;
+            background: rgba(245, 245, 245, 0.9);
+            padding: 4rem 2rem;
+            border-radius: 15px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+        }
+
+        .seccion-intro::before {
+            content: '';
+            position: absolute;
+            top: -50px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 200px;
+            height: 200px;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.2) 0%, transparent 70%);
+            z-index: -1;
+            animation: brillo 4s infinite;
+        }
+
+        .titulo-seccion {
+            font-family: 'Cinzel Decorative', cursive;
+            color: var(--azul-anil);
+            font-size: 2.8rem;
+            margin-bottom: 2rem;
+            position: relative;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+            background: linear-gradient(to right, var(--azul-anil), var(--verde-volcan));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: inline-block;
+        }
+
+        .titulo-seccion::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 150px;
+            height: 4px;
+            background: linear-gradient(to right, var(--azul-anil), var(--dorado-maya));
+            border-radius: 2px;
+        }
+
+        .texto-intro {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto 3rem;
+            line-height: 1.8;
+            animation: aparecer 1.5s ease-out;
+            position: relative;
+            padding: 2rem;
+            background: rgba(255, 255, 255, 0.7);
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            border-left: 5px solid var(--dorado-maya);
+        }
+
+        /* Sección de personajes por época */
+        .filtro-epocas {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin: 3rem 0;
+        }
+
+        .boton-epoca {
+            background: rgba(255, 255, 255, 0.8);
+            border: 2px solid var(--azul-anil);
+            color: var(--azul-anil);
+            padding: 0.6rem 1.5rem;
+            border-radius: 30px;
+            font-family: 'Marcellus SC', serif;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .boton-epoca:hover, .boton-epoca.activo {
+            background: var(--azul-anil);
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(26, 62, 114, 0.3);
+        }
+
+        .boton-epoca.precolombina:hover, .boton-epoca.precolombina.activo {
+            background: var(--morado-indigena);
+            border-color: var(--morado-indigena);
+        }
+
+        .boton-epoca.colonial:hover, .boton-epoca.colonial.activo {
+            background: var(--cafe-colonial);
+            border-color: var(--cafe-colonial);
+        }
+
+        .boton-epoca.independencia:hover, .boton-epoca.independencia.activo {
+            background: var(--azul-independencia);
+            border-color: var(--azul-independencia);
+        }
+
+        .boton-epoca.moderna:hover, .boton-epoca.moderna.activo {
+            background: var(--gris-moderno);
+            border-color: var(--gris-moderno);
+        }
+
+        /* Galería de personajes */
+        .galeria-personajes {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 2.5rem;
+            margin: 4rem 0;
+        }
+
+        .personaje-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.5s ease;
+            position: relative;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .personaje-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .personaje-imagen {
+            height: 350px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .personaje-imagen img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.8s ease;
+        }
+
+        .personaje-card:hover .personaje-imagen img {
+            transform: scale(1.1);
+        }
+
+        .personaje-contenido {
+            padding: 2rem;
+            position: relative;
+        }
+
+        .personaje-epoca {
+            position: absolute;
+            top: -15px;
+            right: 20px;
+            background: var(--dorado-maya);
+            color: white;
+            padding: 0.3rem 1rem;
+            border-radius: 20px;
+            font-family: 'Marcellus SC', serif;
+            font-size: 0.8rem;
+            box-shadow: 0 3px 10px rgba(212, 175, 55, 0.5);
+        }
+
+        .precolombina .personaje-epoca {
+            background: var(--morado-indigena);
+        }
+
+        .colonial .personaje-epoca {
+            background: var(--cafe-colonial);
+        }
+
+        .independencia .personaje-epoca {
+            background: var(--azul-independencia);
+        }
+
+        .moderna .personaje-epoca {
+            background: var(--gris-moderno);
+        }
+
+        .personaje-nombre {
+            font-family: 'Cinzel Decorative', cursive;
+            color: var(--azul-anil);
+            font-size: 1.6rem;
+            margin: 0.5rem 0;
+            transition: all 0.3s ease;
+        }
+
+        .personaje-card:hover .personaje-nombre {
+            color: var(--rojo-coral);
+        }
+
+        .personaje-fechas {
+            color: var(--dorado-maya);
+            font-family: 'Marcellus SC', serif;
+            font-size: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .personaje-descripcion {
+            font-size: 0.95rem;
+            line-height: 1.7;
+            color: var(--texto-oscuro);
+            margin-bottom: 1.5rem;
+        }
+
+        .personaje-logros {
+            margin-top: 1.5rem;
+        }
+
+        .logro-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 1rem;
+        }
+
+        .logro-icono {
+            color: var(--dorado-maya);
+            margin-right: 0.8rem;
+            font-size: 1.2rem;
+            margin-top: 0.2rem;
+        }
+
+        .logro-texto {
+            flex: 1;
+            font-size: 0.9rem;
+        }
+
+        /* Sección de citas famosas */
+        .citas-famosas {
+            background: linear-gradient(135deg, rgba(26, 62, 114, 0.1), rgba(212, 175, 55, 0.1));
+            padding: 4rem 2rem;
+            border-radius: 15px;
+            margin: 6rem 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .citas-famosas::before {
+            content: '"';
+            position: absolute;
+            top: 50px;
+            left: 50px;
+            font-family: 'Old Standard TT', serif;
+            font-size: 15rem;
+            color: rgba(212, 175, 55, 0.1);
+            line-height: 1;
+            z-index: 0;
+        }
+
+        .citas-famosas::after {
+            content: '"';
+            position: absolute;
+            bottom: 50px;
+            right: 50px;
+            font-family: 'Old Standard TT', serif;
+            font-size: 15rem;
+            color: rgba(212, 175, 55, 0.1);
+            line-height: 1;
+            z-index: 0;
+        }
+
+        .cita-contenedor {
+            position: relative;
+            z-index: 1;
+        }
+
+        .cita-item {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 2.5rem;
+            border-radius: 10px;
+            margin-bottom: 2rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            border-left: 5px solid var(--dorado-maya);
+            transition: all 0.3s ease;
+        }
+
+        .cita-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+        }
+
+        .cita-texto {
+            font-size: 1.2rem;
+            font-style: italic;
+            line-height: 1.8;
+            color: var(--texto-oscuro);
+            margin-bottom: 1.5rem;
+            position: relative;
+        }
+
+        .cita-texto::before {
+            content: '"';
+            font-size: 3rem;
+            color: var(--dorado-maya);
+            position: absolute;
+            top: -20px;
+            left: -20px;
+            line-height: 1;
+            opacity: 0.5;
+        }
+
+        .cita-autor {
+            font-family: 'Cinzel Decorative', cursive;
+            color: var(--azul-anil);
+            text-align: right;
+            font-size: 1.1rem;
+        }
+
+        .cita-fecha {
+            color: var(--dorado-maya);
+            text-align: right;
+            font-size: 0.9rem;
+            font-family: 'Marcellus SC', serif;
+        }
+
+        /* Sección de legado */
+        .legado-personajes {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            margin: 5rem 0;
+            background: rgba(245, 245, 245, 0.9);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .legado-info {
+            flex: 1;
+            min-width: 300px;
+            padding: 3rem;
+        }
+
+        .legado-imagen {
+            flex: 1;
+            min-width: 300px;
+            height: 500px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .legado-imagen img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.8s ease;
+        }
+
+        .legado-imagen:hover img {
+            transform: scale(1.05);
+        }
+
+        .legado-lista {
+            margin-top: 2rem;
+        }
+
+        .legado-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 1.5rem;
+            position: relative;
+            padding-left: 2rem;
+        }
+
+        .legado-item::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0.5rem;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--dorado-maya);
+        }
+
+        .legado-titulo {
+            font-weight: bold;
+            color: var(--azul-anil);
+            margin-bottom: 0.3rem;
+        }
+
+        /* Sección de monumentos */
+        .monumentos-personajes {
+            background: rgba(245, 245, 245, 0.9);
+            padding: 4rem 2rem;
+            border-radius: 15px;
+            margin: 5rem 0;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .galeria-monumentos {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .monumento-item {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .monumento-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .monumento-imagen {
+            height: 250px;
+            overflow: hidden;
+        }
+
+        .monumento-imagen img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.8s ease;
+        }
+
+        .monumento-item:hover .monumento-imagen img {
+            transform: scale(1.1);
+        }
+
+        .monumento-contenido {
+            padding: 1.5rem;
+        }
+
+        .monumento-nombre {
+            font-family: 'Cinzel Decorative', cursive;
+            color: var(--azul-anil);
+            margin: 0 0 0.5rem;
+            font-size: 1.3rem;
+        }
+
+        .monumento-personaje {
+            font-family: 'Marcellus SC', serif;
+            color: var(--dorado-maya);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .monumento-descripcion {
+            font-size: 0.95rem;
+            line-height: 1.6;
+            color: var(--texto-oscuro);
+        }
+
+        /* Pie de página */
+        .pie-pagina {
+            background: linear-gradient(to right, var(--tierra-oscura), var(--verde-volcan));
+            color: var(--blanco-roto);
+            padding: 5rem 1rem 3rem;
+            margin-top: 6rem;
+            text-align: center;
+            position: relative;
+            clip-path: polygon(0 10%, 100% 0, 100% 100%, 0 100%);
+        }
+
+        .pie-pagina::before {
+            content: '';
+            position: absolute;
+            top: -50px;
+            left: 0;
+            width: 100%;
+            height: 100px;
+            background: url('https://www.transparenttextures.com/patterns/old-wall.png');
+            opacity: 0.1;
+        }
+
+        .contenido-pie {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .redes-sociales {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .icono-red {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: var(--blanco-roto);
+            transition: all 0.3s ease;
+        }
+
+        .icono-red:hover {
+            background: var(--rojo-coral);
+            transform: translateY(-5px) rotate(10deg);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .derechos {
+            padding-top: 2rem;
+            border-top: 1px solid rgba(212, 175, 55, 0.2);
+            font-size: 0.9rem;
+            color: var(--dorado-maya);
+        }
+
+        .derechos p {
+            margin: 0.5rem 0;
+        }
+
+        /* Botón flotante */
+        .boton-flotante {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(to bottom right, var(--rojo-coral), var(--dorado-maya));
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            box-shadow: 0 5px 20px rgba(231, 76, 60, 0.5);
+            cursor: pointer;
+            z-index: 99;
+            transition: all 0.3s ease;
+            animation: flotar 2s ease-in-out infinite;
+        }
+
+        .boton-flotante:hover {
+            transform: scale(1.1) rotate(90deg);
+            box-shadow: 0 8px 25px rgba(231, 76, 60, 0.7);
+        }
+
+        /* Botones */
+        .boton-explorar {
+            background: linear-gradient(to right, var(--azul-anil), var(--verde-volcan));
+            color: var(--blanco-roto);
+            border: none;
+            padding: 0.8rem 1.8rem;
+            font-family: 'Marcellus SC', serif;
+            font-size: 1rem;
+            cursor: pointer;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.8rem;
+            box-shadow: 0 4px 15px rgba(26, 62, 114, 0.4);
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .boton-explorar::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to right, var(--rojo-coral), var(--dorado-maya));
+            transition: all 0.4s ease;
+            z-index: -1;
+        }
+
+        .boton-explorar:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(231, 76, 60, 0.4);
+        }
+
+        .boton-explorar:hover::before {
+            left: 0;
+        }
+
+        /* Animaciones al scroll */
+        .aparecer {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.8s ease;
+        }
+
+        .visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            z-index: 1000;
+            overflow-y: auto;
+            backdrop-filter: blur(5px);
+        }
+
+        .modal-contenido {
+            background: var(--blanco-roto);
+            margin: 5% auto;
+            padding: 3rem;
+            border-radius: 15px;
+            max-width: 800px;
+            width: 90%;
+            box-shadow: 0 10px 50px rgba(0, 0, 0, 0.5);
+            position: relative;
+            animation: aparecer 0.5s ease-out;
+            border: 2px solid var(--dorado-maya);
+        }
+
+        .cerrar-modal {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 2rem;
+            color: var(--rojo-coral);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .cerrar-modal:hover {
+            transform: rotate(90deg);
+            color: var(--azul-anil);
+        }
+
+        .modal-titulo {
+            font-family: 'Cinzel Decorative', cursive;
+            color: var(--azul-anil);
+            font-size: 2.2rem;
+            margin-bottom: 1.5rem;
+            text-align: center;
+            position: relative;
+        }
+
+        .modal-titulo::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 3px;
+            background: linear-gradient(to right, var(--azul-anil), var(--dorado-maya));
+        }
+
+        .modal-imagen {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin: 1.5rem 0;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .modal-texto {
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-galeria {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .galeria-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+
+        .galeria-item img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            margin-bottom: 0.5rem;
+        }
+
+        .galeria-item:hover img {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .descripcion-imagen {
+            text-align: center;
+            font-size: 0.9rem;
+            color: var(--azul-anil);
+            font-family: 'Marcellus SC', serif;
+            margin-top: 0.5rem;
+        }
+
+        .info-adicional {
+            background: rgba(212, 175, 55, 0.1);
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin: 1.5rem 0;
+            border-left: 4px solid var(--dorado-maya);
+        }
+
+        .info-titulo {
+            font-family: 'Marcellus SC', serif;
+            color: var(--azul-anil);
+            margin-bottom: 0.8rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .titulo-principal {
+                font-size: 3.8rem;
+            }
+            
+            .galeria-personajes {
+                grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero-personajes {
+                padding: 6rem 1rem 8rem;
+            }
+            
+            .titulo-principal {
+                font-size: 2.8rem;
+            }
+            
+            .subtitulo-hero {
+                font-size: 1.3rem;
+                padding: 0.8rem 1.5rem;
+            }
+            
+            .personaje-nombre {
+                font-size: 1.4rem;
+            }
+            
+            .cita-texto {
+                font-size: 1.1rem;
+            }
+            
+            .modal-contenido {
+                padding: 2rem 1.5rem;
+            }
+            
+            .modal-titulo {
+                font-size: 1.8rem;
+            }
+
+            .modal-galeria {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .titulo-principal {
+                font-size: 2.2rem;
+            }
+            
+            .subtitulo-hero {
+                font-size: 1rem;
+                padding: 0.6rem 1.2rem;
+            }
+            
+            .personaje-imagen {
+                height: 300px;
+            }
+            
+            .texto-intro {
+                padding: 1rem;
+            }
+            
+            .modal-contenido {
+                margin: 10% auto;
+                width: 95%;
+                padding: 1.5rem 1rem;
+            }
+            
+            .modal-imagen {
+                height: 250px;
+            }
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Old+Standard+TT:wght@400;700&family=Marcellus+SC&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <div class="textura-fondo"></div>
+    
+    <!-- Hero Section -->
+    <section class="hero-personajes">
+        <div class="hero-contenido">
+            <h1 class="titulo-principal">PERSONAJES HISTÓRICOS</h1>
+            <p class="subtitulo-hero">HÉROES Y FIGURAS DE EL SALVADOR</p>
+        </div>
+    </section>
+
+    <!-- Navegación -->
+    <nav class="navegacion">
+        <ul class="menu">
+            <li><a href="index.html" class="enlace-menu">Inicio</a></li>
+            <li><a href="epocas_historicas.html" class="enlace-menu">Épocas Históricas</a></li>
+            <li><a href="personajes_historicos.html" class="enlace-menu">Personajes Históricos</a></li>
+            <li><a href="cultura.html" class="enlace-menu">Cultura</a></li> <!-- Nuevo enlace -->
+        </ul>
+    </nav>
+
+    <!-- Contenido Principal -->
+    <main class="contenido-principal">
+        <!-- Sección introductoria -->
+        <section class="seccion-intro">
+            <h2 class="titulo-seccion">Figuras que Moldearon Nuestra Historia</h2>
+            <p class="texto-intro">La historia de El Salvador está marcada por hombres y mujeres extraordinarios cuyas acciones, pensamientos y sacrificios definieron el rumbo de nuestra nación. Desde líderes indígenas que resistieron la conquista hasta intelectuales que forjaron nuestra identidad, pasando por revolucionarios que lucharon por justicia social, cada uno dejó una huella imborrable en el alma salvadoreña.</p>
+        </section>
+
+        <!-- Filtro por épocas -->
+        <div class="filtro-epocas">
+            <button class="boton-epoca activo" data-epoca="todos">Todos</button>
+            <button class="boton-epoca precolombina" data-epoca="precolombina">Precolombina</button>
+            <button class="boton-epoca colonial" data-epoca="colonial">Colonial</button>
+            <button class="boton-epoca independencia" data-epoca="independencia">Independencia</button>
+            <button class="boton-epoca moderna" data-epoca="moderna">Moderna</button>
+        </div>
+
+        <!-- Galería de personajes -->
+        <section class="galeria-personajes">
+            <!-- Personaje 1 -->
+            <div class="personaje-card precolombina aparecer" data-epoca="precolombina">
+                <div class="personaje-imagen">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/3/32/Busto_del_l%C3%ADder_ind%C3%ADgena_atlacatl.jpg" alt="Atlacatl">
+                </div>
+                <div class="personaje-contenido">
+                    <span class="personaje-epoca">Época Precolombina</span>
+                    <h3 class="personaje-nombre">Atlacatl</h3>
+                    <p class="personaje-fechas">Siglo XVI</p>
+                    <p class="personaje-descripcion">Último gobernante pipil de Cuzcatlán que lideró la resistencia contra los conquistadores españoles. Su nombre significa "Hombre de las Aguas" y se convirtió en símbolo de la resistencia indígena.</p>
+                    
+                    <div class="personaje-logros">
+                        <div class="logro-item">
+                            <span class="logro-icono"><i class="fas fa-shield-alt"></i></span>
+                            <p class="logro-texto">Lideró la defensa del Señorío de Cuzcatlán contra Pedro de Alvarado en 1524</p>
+                        </div>
+                        <div class="logro-item">
+                            <span class="logro-icono"><i class="fas fa-monument"></i></span>
+                            <p class="logro-texto">Considerado héroe nacional y símbolo de la resistencia indígena</p>
+                        </div>
+                    </div>
+                    
+                    <button class="boton-explorar" onclick="abrirModal('modalAtlacatl')">Más información <i class="fas fa-book-open"></i></button>
+                </div>
+            </div>
+            
+            <!-- Personaje 2 -->
+            <div class="personaje-card colonial aparecer" data-epoca="colonial">
+                <div class="personaje-imagen">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c0/Picture_of_Jose_Mat%C3%ADas_Delgado_located_in_the_salvadorean_Congress.jpg/250px-Picture_of_Jose_Mat%C3%ADas_Delgado_located_in_the_salvadorean_Congress.jpg" alt="José Matías Delgado">
+                </div>
+                <div class="personaje-contenido">
+                    <span class="personaje-epoca">Período Colonial</span>
+                    <h3 class="personaje-nombre">José Matías Delgado</h3>
+                    <p class="personaje-fechas">1767 - 1832</p>
+                    <p class="personaje-descripcion">Conocido como "El Padre de la Patria", fue sacerdote y líder del primer movimiento independentista en 1811. Figura clave en la independencia de Centroamérica y primer Jefe Político de San Salvador.</p>
+                    
+                    <div class="personaje-logros">
+                        <div class="logro-item">
+                            <span class="logro-icono"><i class="fas fa-church"></i></span>
+                            <p class="logro-texto">Líder del Primer Grito de Independencia el 5 de noviembre de 1811</p>
+                        </div>
+                        <div class="logro-item">
+                            <span class="logro-icono"><i class="fas fa-landmark"></i></span>
+                            <p class="logro-texto">Fundador de la primera cátedra de Derecho Civil en 1824</p>
+                        </div>
+                    </div>
+                    
+                    <button class="boton-explorar" onclick="abrirModal('modalDelgado')">Más información <i class="fas fa-book-open"></i></button>
+                </div>
+            </div>
+            
+            <!-- Personaje 3 -->
+            <div class="personaje-card independencia aparecer" data-epoca="independencia">
+                <div class="personaje-imagen">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/6/64/GBarrios.jpg" alt="Gerardo Barrios">
+                </div>
+                <div class="personaje-contenido">
+                    <span class="personaje-epoca">Independencia</span>
+                    <h3 class="personaje-nombre">Gerardo Barrios</h3>
+                    <p class="personaje-fechas">1813 - 1865</p>
+                    <p class="personaje-descripcion">Militar y político liberal que gobernó El Salvador entre 1859-1863. Promovió la modernización del país, la educación pública y el cultivo del café como principal producto de exportación.</p>
+                    
+                    <div class="personaje-logros">
+                        <div class="logro-item">
+                            <span class="logro-icono"><i class="fas fa-coffee"></i></span>
+                            <p class="logro-texto">Impulsó el cultivo del café como base de la economía nacional</p>
+                        </div>
+                        <div class="logro-item">
+                            <span class="logro-icono"><i class="fas fa-graduation-cap"></i></span>
+                            <p class="logro-texto">Promovió la educación pública y la secularización</p>
+                        </div>
+                    </div>
+                    
+                    <button class="boton-explorar" onclick="abrirModal('modalBarrios')">Más información <i class="fas fa-book-open"></i></button>
+                </div>
+            </div>
+            
+            <!-- Personaje 4 -->
+            <div class="personaje-card independencia aparecer" data-epoca="independencia">
+                <div class="personaje-imagen">
+                    <img src="https://www.cervantesvirtual.com/images/portales/constituciones_hispanoamericanas/graf/el_salvador/06-francisco_morazan_quezada_s.jpg" alt="Francisco Morazán">
+                </div>
+                <div class="personaje-contenido">
+                    <span class="personaje-epoca">Independencia</span>
+                    <h3 class="personaje-nombre">Francisco Morazán</h3>
+                    <p class="personaje-fechas">1792 - 1842</p>
+                    <p class="personaje-descripcion">Militar y político hondureño que luchó por la unidad centroamericana. Presidente de la República Federal de Centro América y figura clave en la historia regional.</p>
+                    
+                    <div class="personaje-logros">
+                        <div class="logro-item">
+                            <span class="logro-icono"><i class="fas fa-flag"></i></span>
+                            <p class="logro-texto">Defendió la unidad centroamericana frente a las fuerzas separatistas</p>
+                        </div>
+                        <div class="logro-item">
+                            <span class="logro-icono"><i class="fas fa-balance-scale"></i></span>
+                            <p class="logro-texto">Promovió reformas liberales y la modernización del Estado</p>
+                        </div>
+                    </div>
+                    
+                    <button class="boton-explorar" onclick="abrirModal('modalMorazan')">Más información <i class="fas fa-book-open"></i></button>
+                </div>
+            </div>
+            
+            <!-- Personaje 5 -->
+            <div class="personaje-card moderna aparecer" data-epoca="moderna">
+                <div class="personaje-imagen">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/8/88/Maximiliano_Hern%C3%A1ndez_Mart%C3%ADnez.jpg" alt="Maximiliano Hernández Martínez">
+                </div>
+                <div class="personaje-contenido">
+                    <span class="personaje-epoca">Época Moderna</span>
+                    <h3 class="personaje-nombre">Maximiliano H. Martínez</h3>
+                    <p class="personaje-fechas">1882 - 1966</p>
+                    <p class="personaje-descripcion">Militar y político que gobernó El Salvador de 1931 a 1944. Conocido por su gobierno autoritario y por reprimir el levantamiento campesino de 1932, conocido como "La Matanza".</p>
+                    
+                    <div class="personaje-logros">
+                        <div class="logro-item">
+                            <span class="logro-icono"><i class="fas fa-book"></i></span>
+                            <p class="logro-texto">Autor de varios libros sobre teosofía y filosofía</p>
+                        </div>
+                        <div class="logro-item">
+                            <span class="logro-icono"><i class="fas fa-gavel"></i></span>
+                            <p class="logro-texto">Estableció medidas económicas durante la Gran Depresión</p>
+                        </div>
+                    </div>
+                    
+                    <button class="boton-explorar" onclick="abrirModal('modalMartinez')">Más información <i class="fas fa-book-open"></i></button>
+                </div>
+            </div>
+            
+            <!-- Personaje 6 -->
+            <div class="personaje-card moderna aparecer" data-epoca="moderna">
+                <div class="personaje-imagen">
+                    <img src="https://scontent.fsal13-1.fna.fbcdn.net/v/t1.6435-9/122142291_3546599722089816_2450848819304650761_n.jpg?_nc_cat=109&ccb=1-7&_nc_sid=127cfc&_nc_ohc=BMVoQiyt3XYQ7kNvwF5yko3&_nc_oc=AdmqYQS5N9FDDWlgMubWn7-cMTet7pEH2vZ1FV0CEhmuCVcE1Mdi0Id62XyN4GkpQnw&_nc_zt=23&_nc_ht=scontent.fsal13-1.fna&_nc_gid=Iknf2G4m0D40TfI113FSSg&oh=00_AfNLN_aIZg5c2dskNZVhE_0-0ak_AN0DYLZHtoZVg_dEKQ&oe=687C10EE" alt="Arturo Ambrogi">
+                </div>
+                <div class="personaje-contenido">
+                    <span class="personaje-epoca">Época Moderna</span>
+                    <h3 class="personaje-nombre">Arturo Ambrogi</h3>
+                    <p class="personaje-fechas">1875 - 1936</p>
+                    <p class="personaje-descripcion">Periodista y escritor considerado uno de los precursores del modernismo en la literatura salvadoreña. Sus crónicas retratan la vida y costumbres del El Salvador de su época.</p>
+                    
+                    <div class="personaje-logros">
+                        <div class="logro-item">
+                            <span class="logro-icono"><i class="fas fa-pen-fancy"></i></span>
+                            <p class="logro-texto">Autor de "Marginales de la Vida", "El Libro del Trópico"</p>
+                        </div>
+                        <div class="logro-item">
+                            <span class="logro-icono"><i class="fas fa-newspaper"></i></span>
+                            <p class="logro-texto">Fundador del periodismo moderno en El Salvador</p>
+                        </div>
+                    </div>
+                    
+                    <button class="boton-explorar" onclick="abrirModal('modalAmbrogi')">Más información <i class="fas fa-book-open"></i></button>
+                </div>
+            </div>
+            
+            <!-- Personaje 7 -->
+            <div class="personaje-card moderna aparecer" data-epoca="moderna">
+                <div class="personaje-imagen">
+                    <img src="https://media.newyorker.com/photos/59096d8f1c7a8e33fb38e560/master/pass/Dada-Oscar-Romero1.jpg" alt="Óscar Romero">
+                </div>
+                <div class="personaje-contenido">
+                    <span class="personaje-epoca">Época Moderna</span>
+                    <h3 class="personaje-nombre">Óscar Romero</h3>
+                    <p class="personaje-fechas">1917 - 1980</p>
+                    <p class="personaje-descripcion">Arzobispo de San Salvador y defensor de los derechos humanos durante los años previos a la guerra civil. Asesinado mientras oficiaba misa, fue canonizado por el Papa Francisco en 2018.</p>
+                    
+                    <div class="personaje-logros">
+                        <div class="logro-item">
+                            <span class="logro-icono"><i class="fas fa-hands-helping"></i></span>
+                            <p class="logro-texto">Defensor de los pobres y los derechos humanos</p>
+                        </div>
+                        <div class="logro-item">
+                            <span class="logro-icono"><i class="fas fa-star"></i></span>
+                            <p class="logro-texto">Primer santo salvadoreño, canonizado en 2018</p>
+                        </div>
+                    </div>
+                    
+                    <button class="boton-explorar" onclick="abrirModal('modalRomero')">Más información <i class="fas fa-book-open"></i></button>
+                </div>
+            </div>
+            
+            <!-- Personaje 8 -->
+            <div class="personaje-card moderna aparecer" data-epoca="moderna">
+                <div class="personaje-imagen">
+                    <img src="https://static.wikia.nocookie.net/literaturas/images/c/c6/Roque-Dalton_06.jpg/revision/latest?cb=20190910104841&path-prefix=es" alt="Roque Dalton">
+                </div>
+                <div class="personaje-contenido">
+                    <span class="personaje-epoca">Época Moderna</span>
+                    <h3 class="personaje-nombre">Roque Dalton</h3>
+                    <p class="personaje-fechas">1935 - 1975</p>
+                    <p class="personaje-descripcion">Poeta, periodista y revolucionario salvadoreño, considerado uno de los más grandes poetas de América Latina. Su obra combina compromiso político con gran calidad literaria.</p>
+                    
+                    <div class="personaje-logros">
+                        <div class="logro-item">
+                            <span class="logro-icono"><i class="fas fa-book"></i></span>
+                            <p class="logro-texto">Autor de "Las historias prohibidas del Pulgarcito"</p>
+                        </div>
+                        <div class="logro-item">
+                            <span class="logro-icono"><i class="fas fa-pen-nib"></i></span>
+                            <p class="logro-texto">Premio Casa de las Américas de Poesía en 1969</p>
+                        </div>
+                    </div>
+                    
+                    <button class="boton-explorar" onclick="abrirModal('modalDalton')">Más información <i class="fas fa-book-open"></i></button>
+                </div>
+            </div>
+            
+            <!-- Personaje 9 -->
+            <div class="personaje-card moderna aparecer" data-epoca="moderna">
+                <div class="personaje-imagen">
+                    <img src="https://arpas.org.sv/wp-content/uploads/2018/12/Prudencia_Ayala.jpg" alt="Prudencia Ayala">
+                </div>
+                <div class="personaje-contenido">
+                    <span class="personaje-epoca">Época Moderna</span>
+                    <h3 class="personaje-nombre">Prudencia Ayala</h3>
+                    <p class="personaje-fechas">1885 - 1936</p>
+                    <p class="personaje-descripcion">Escritora, activista y pionera feminista salvadoreña. En 1930 se postuló a la presidencia de la República, desafiando las normas de la época que prohibían a las mujeres participar en política.</p>
+                    
+                    <div class="personaje-logros">
+                        <div class="logro-item">
+                            <span class="logro-icono"><i class="fas fa-fist-raised"></i></span>
+                            <p class="logro-texto">Primera mujer en postularse a la presidencia en El Salvador</p>
+                        </div>
+                        <div class="logro-item">
+                            <span class="logro-icono"><i class="fas fa-feather-alt"></i></span>
+                            <p class="logro-texto">Autora de "Inmortal, amores de loca" y "Payaso literario"</p>
+                        </div>
+                    </div>
+                    
+                    <button class="boton-explorar" onclick="abrirModal('modalAyala')">Más información <i class="fas fa-book-open"></i></button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección de citas famosas -->
+        <section class="citas-famosas aparecer">
+            <h2 class="titulo-seccion">Frases que Hicieron Historia</h2>
+            <p class="texto-intro">Las palabras de estos personajes trascendieron su tiempo y se convirtieron en parte de nuestra identidad nacional:</p>
+            
+            <div class="cita-contenedor">
+                <div class="cita-item">
+                    <p class="cita-texto">La liberación de los pueblos no es obra de la casualidad, ni de la espontaneidad, sino de la organización y la perseverancia.</p>
+                    <p class="cita-autor">Farabundo Martí</p>
+                    <p class="cita-fecha">Líder revolucionario (1893-1932)</p>
+                </div>
+                
+                <div class="cita-item">
+                    <p class="cita-texto">Una civilización que niega a los pobres el derecho a la vida niega ese mismo derecho a todos.</p>
+                    <p class="cita-autor">Óscar Romero</p>
+                    <p class="cita-fecha">Arzobispo de San Salvador (1917-1980)</p>
+                </div>
+                
+                <div class="cita-item">
+                    <p class="cita-texto">La patria es el amor que nunca se extingue, es el fuego sagrado que arde en el altar de nuestros corazones.</p>
+                    <p class="cita-autor">Francisco Gavidia</p>
+                    <p class="cita-fecha">Escritor y educador (1863-1955)</p>
+                </div>
+                
+                <div class="cita-item">
+                    <p class="cita-texto">Los salvadoreños somos como el volcán: aparentemente tranquilos, pero con fuego en el interior.</p>
+                    <p class="cita-autor">Alberto Masferrer</p>
+                    <p class="cita-fecha">Escritor y pensador (1868-1932)</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección de legado -->
+        <section class="legado-personajes aparecer">
+            <div class="legado-info">
+                <h2 class="titulo-seccion">Legado de Nuestros Personajes</h2>
+                <p>Los personajes históricos de El Salvador han dejado un legado que trasciende generaciones, influyendo en nuestra cultura, política y sociedad:</p>
+                
+                <div class="legado-lista">
+                    <div class="legado-item">
+                        <div>
+                            <p class="legado-titulo">Identidad Nacional</p>
+                            <p>Figuras como Francisco Gavidia y Arturo Ambrogi forjaron nuestra identidad cultural a través de la literatura y el periodismo.</p>
+                        </div>
+                    </div>
+                    <div class="legado-item">
+                        <div>
+                            <p class="legado-titulo">Lucha por la Justicia</p>
+                            <p>Mártires como Óscar Romero y líderes como Farabundo Martí se convirtieron en símbolos de la lucha por la justicia social.</p>
+                        </div>
+                    </div>
+                    <div class="legado-item">
+                        <div>
+                            <p class="legado-titulo">Avances Sociales</p>
+                            <p>Pioneros como Prudencia Ayala abrieron camino para los derechos de las mujeres en la política y la sociedad.</p>
+                        </div>
+                    </div>
+                    <div class="legado-item">
+                        <div>
+                            <p class="legado-titulo">Expresión Artística</p>
+                            <p>Poetas como Roque Dalton y Claudia Lars enriquecieron nuestro patrimonio cultural con obras literarias universales.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="legado-imagen">
+                <img src="https://elsalvadorprecolombino.info.sv/wp-content/uploads/41914.jpg" alt="Legado histórico">
+            </div>
+        </section>
+
+        <!-- Sección de monumentos -->
+        <section class="monumentos-personajes aparecer">
+            <h2 class="titulo-seccion">Monumentos y Homenajes</h2>
+            <p class="texto-intro">El Salvador ha erigido monumentos y memoriales para honrar a sus personajes más destacados:</p>
+            
+            <div class="galeria-monumentos">
+                <!-- Monumento 1 -->
+                <div class="monumento-item">
+                    <div class="monumento-imagen">
+                        <img src="https://a.travel-assets.com/findyours-php/viewfinder/images/res70/79000/79623-San-Salvador-And-Vicinity.jpg" alt="Monumento al Divino Salvador del Mundo">
+                    </div>
+                    <div class="monumento-contenido">
+                        <h3 class="monumento-nombre">Monumento al Divino Salvador del Mundo</h3>
+                        <p class="monumento-personaje">Símbolo nacional</p>
+                        <p class="monumento-descripcion">Icono representativo del país ubicado en San Salvador, inaugurado en 1942 y diseñado por el escultor José María Villaseñor.</p>
+                    </div>
+                </div>
+                
+                <!-- Monumento 2 -->
+                <div class="monumento-item">
+                    <div class="monumento-imagen">
+                        <img src="https://pbs.twimg.com/media/Fth30WaWYAA9CY4?format=jpg&name=4096x4096" alt="Monumento a Gerardo Barrios">
+                    </div>
+                    <div class="monumento-contenido">
+                        <h3 class="monumento-nombre">Monumento a Gerardo Barrios</h3>
+                        <p class="monumento-personaje">Plaza Gerardo Barrios</p>
+                        <p class="monumento-descripcion">Estatua ecuestre en el centro de San Salvador, erigida en 1909 en honor al expresidente liberal.</p>
+                    </div>
+                </div>
+                
+                <!-- Monumento 3 -->
+                <div class="monumento-item">
+                    <div class="monumento-imagen">
+                        <img src="https://live.staticflickr.com/7416/9530565821_a4991ac998_b.jpg" alt="Monumento a Óscar Romero">
+                    </div>
+                    <div class="monumento-contenido">
+                        <h3 class="monumento-nombre">Monumento a Óscar Romero</h3>
+                        <p class="monumento-personaje">Plaza Salvador del Mundo</p>
+                        <p class="monumento-descripcion">Estatua de bronce inaugurada en 2017 que representa al santo salvadoreño con los brazos abiertos.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modales para cada personaje -->
+    <!-- Modal Atlacatl -->
+    <div id="modalAtlacatl" class="modal">
+        <div class="modal-contenido">
+            <span class="cerrar-modal" onclick="cerrarModal('modalAtlacatl')">&times;</span>
+            <h2 class="modal-titulo">Atlacatl: El Último Guerrero Pipil</h2>
+            
+            <p class="modal-texto">Atlacatl, cuyo nombre significa "Hombre de las Aguas", fue el último gobernante indígena del Señorío de Cuzcatlán que resistió la conquista española liderada por Pedro de Alvarado en 1524. Aunque algunos historiadores debaten su existencia histórica, se ha convertido en un símbolo de la resistencia indígena en El Salvador.</p>
+            
+            <div class="info-adicional">
+                <h3 class="info-titulo">Datos Históricos</h3>
+                <p>Según la tradición, Atlacatl lideró a los guerreros pipiles en la Batalla de Acajutla (1524) y en la Batalla de Tacuzcalco, donde según algunas versiones hirió al propio Pedro de Alvarado en el muslo con una flecha. Finalmente fue capturado y ejecutado por los españoles, marcando el fin de la resistencia organizada pipil.</p>
+            </div>
+            
+            <div class="modal-galeria">
+                <div class="galeria-item">
+                    <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjcdAEMzFOyuYNppkXaLKTvVaUrCMuoiI_AAovc1-2hzVD8Hn1dhMMmwFwf1xPlqklPIvGD1Yiwg3Ve3XiGLWDdokgVwN7UhTH9pPxN34SVFiw5ND7PCZNX-sNz41Rpqwzj-PAmB5WyBx6p/s1600/Conversatorio_Murales-Muna_04.jpg" alt="Batalla de Acajutla">
+                    <p class="descripcion-imagen">Recreación de la Batalla de Acajutla</p>
+                </div>
+                <div class="galeria-item">
+                    <img src="https://i.redd.it/atlacatl-v0-wqyfqowax23e1.jpg?width=1144&format=pjpg&auto=webp&s=96e227a7e77087a0bdd98cc0d5909c249ab8dd0b" alt="Escultura de Atlacatl">
+                    <p class="descripcion-imagen">Escultura en honor a Atlacatl</p>
+                </div>
+                <div class="galeria-item">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/44/Se%C3%B1orio_cuzcatlan.PNG/1200px-Se%C3%B1orio_cuzcatlan.PNG" alt="Territorio de Cuzcatlán">
+                    <p class="descripcion-imagen">Territorio del Señorío de Cuzcatlán</p>
+                </div>
+            </div>
+            
+            <p class="modal-texto">Su figura ha sido reivindicada en tiempos modernos como símbolo de la identidad indígena salvadoreña. El nombre "Atlacatl" fue usado por el famoso batallón militar durante la guerra civil, y actualmente diversas organizaciones indígenas rescatan su legado como parte de la memoria histórica del pueblo pipil.</p>
+        </div>
+    </div>
+
+    <!-- Modal José Matías Delgado -->
+    <div id="modalDelgado" class="modal">
+        <div class="modal-contenido">
+            <span class="cerrar-modal" onclick="cerrarModal('modalDelgado')">&times;</span>
+            <h2 class="modal-titulo">José Matías Delgado: Padre de la Patria</h2>            
+            <p class="modal-texto">José Matías Delgado (1767-1832) fue un sacerdote y político salvadoreño, prócer de la independencia centroamericana y considerado "Padre de la Patria" en El Salvador. Lideró el primer movimiento independentista el 5 de noviembre de 1811, conocido como el Primer Grito de Independencia.</p>
+            
+            <div class="info-adicional">
+                <h3 class="info-titulo">Contribuciones Principales</h3>
+                <p>Además de su papel en la independencia, Delgado fue el primer Jefe Político de San Salvador (1821-1823), diputado en la Asamblea Constituyente de las Provincias Unidas de Centroamérica y fundador de la primera cátedra de Derecho Civil en 1824. Promovió la educación y la imprenta como herramientas para el desarrollo nacional.</p>
+            </div>
+            
+            <div class="modal-galeria">
+                <div class="galeria-item">
+                    <img src="https://univonews.com/wp-content/uploads/2024/09/Proclama_de_libertad_indep._Centroamerica-770x438-1.jpg" alt="Primer Grito de Independencia">
+                    <p class="descripcion-imagen">Primer Grito de Independencia</p>
+                </div>
+                <div class="galeria-item">
+                    <img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/14/a3/c1/fe/basilica-de-nuestra-senora.jpg?w=1200&h=-1&s=1" alt="Iglesia El Pilar">
+                    <p class="descripcion-imagen">Iglesia El Pilar donde predicaba</p>
+                </div>
+                <div class="galeria-item">
+                    <img src="https://live.staticflickr.com/8345/8230099662_981f6db571_z.jpg" alt="Monumento a Delgado">
+                    <p class="descripcion-imagen">Monumento en San Salvador</p>
+                </div>
+            </div>
+            
+            <p class="modal-texto">Su legado incluye la creación de instituciones educativas y su visión de una Centroamérica unida. Falleció en 1832 y sus restos reposan en la Iglesia El Rosario de San Salvador. Su imagen aparece en los billetes de 10 colones y numerosas escuelas y calles llevan su nombre en todo el país.</p>
+        </div>
+    </div>
+
+    <!-- Modal Gerardo Barrios -->
+    <div id="modalBarrios" class="modal">
+        <div class="modal-contenido">
+            <span class="cerrar-modal" onclick="cerrarModal('modalBarrios')">&times;</span>
+            <h2 class="modal-titulo">Gerardo Barrios: El Reformador Liberal</h2>            
+            <p class="modal-texto">General Gerardo Barrios (1813-1865) fue un militar y político salvadoreño que gobernó el país entre 1859-1863. Representante del liberalismo centroamericano, impulsó importantes reformas modernizadoras en educación, economía y administración pública.</p>
+            
+            <div class="info-adicional">
+                <h3 class="info-titulo">Reformas Principales</h3>
+                <ul>
+                    <li>Promoción del cultivo del café como base económica</li>
+                    <li>Modernización del ejército y creación de la Escuela Militar</li>
+                    <li>Introducción del sistema métrico decimal</li>
+                    <li>Fomento a la educación pública y secular</li>
+                    <li>Construcción de infraestructura (caminos, puentes, telégrafo)</li>
+                </ul>
+            </div>
+            
+            <div class="modal-galeria">
+                <div class="galeria-item">
+                    <img src="https://www.laprensagrafica.com/__export/1535582573467/sites/prensagrafica/img/2018/08/29/gerardo-barrios-1.jpg_1902800913.jpg" alt="Barrios ecuestre">
+                    <p class="descripcion-imagen">Barrios como militar</p>
+                </div>
+                <div class="galeria-item">
+                    <img src="https://historyblog538930756.wordpress.com/wp-content/uploads/2020/12/cafecc81.jpg?w=900" alt="Cultivo de café">
+                    <p class="descripcion-imagen">Impulso al cultivo de café</p>
+                </div>
+                <div class="galeria-item">
+                    <img src="https://s3.us-south.cloud-object-storage.appdomain.cloud/bucket-travelisimo/tours/59aa88e3-3cd2-4d98-bb9b-b7d12994e8eb/plaza-gerardo-barrios-un-lugar-de-histori.jpg?version=null" alt="Plaza Gerardo Barrios">
+                    <p class="descripcion-imagen">Plaza con su monumento</p>
+                </div>
+            </div>
+            
+            <p class="modal-texto">Barrios enfrentó conflictos con Guatemala y fue derrocado en 1863. Capturado en 1865, fue ejecutado el 29 de agosto de ese año. A pesar de su trágico final, su visión modernizadora sentó las bases del El Salvador del siglo XX. La plaza principal de San Salvador lleva su nombre y alberga un imponente monumento ecuestre en su honor.</p>
+        </div>
+    </div>
+
+    <!-- Modal Francisco Morazán -->
+    <div id="modalMorazan" class="modal">
+        <div class="modal-contenido">
+            <span class="cerrar-modal" onclick="cerrarModal('modalMorazan')">&times;</span>
+            <h2 class="modal-titulo">Francisco Morazán: El Unificador Centroamericano</h2>            
+            <p class="modal-texto">Francisco Morazán (1792-1842) fue un militar y político hondureño que llegó a ser presidente de la República Federal de Centro América (1830-1839). Aunque no era salvadoreño, su figura es fundamental en la historia de El Salvador y toda la región por su lucha por mantener la unidad centroamericana.</p>
+            
+            <div class="info-adicional">
+                <h3 class="info-titulo">Relación con El Salvador</h3>
+                <p>Morazán tuvo una estrecha relación con El Salvador: estableció su gobierno en San Salvador cuando Guatemala se opuso a su liderazgo, promulgó aquí la segunda constitución federal en 1835, y finalmente fue capturado y fusilado en Costa Rica mientras intentaba reconstruir la federación desde El Salvador.</p>
+            </div>
+            
+            <div class="modal-galeria">
+                <div class="galeria-item">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/01/Caudillo_liberal_Morazan_pintura_casa_presidencial_El_Salvador.jpg/640px-Caudillo_liberal_Morazan_pintura_casa_presidencial_El_Salvador.jpg" alt="Morazán militar">
+                    <p class="descripcion-imagen">Morazán como líder militar</p>
+                </div>
+                <div class="galeria-item">
+                    <img src="https://images.premiumflags.net/flags/1637666777.png?width=500" alt="Bandera federal">
+                    <p class="descripcion-imagen">Bandera de la Federación</p>
+                </div>
+                <div class="galeria-item">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/34/Monumento_Francisco_Moraz%C3%A1n.jpg/1200px-Monumento_Francisco_Moraz%C3%A1n.jpg" alt="Monumento a Morazán">
+                    <p class="descripcion-imagen">Monumento en San Salvador</p>
+                </div>
+            </div>
+            
+            <p class="modal-texto">Su legado como defensor del liberalismo, la educación pública y la unidad centroamericana sigue vigente. En El Salvador, numerosas escuelas, parques y avenidas llevan su nombre, y su imagen aparece en los billetes de 20 colones. El Parque Morazán en San Salvador es un importante espacio público que rinde homenaje a su memoria.</p>
+        </div>
+    </div>
+
+    <!-- Modal Maximiliano Hernández Martínez -->
+    <div id="modalMartinez" class="modal">
+        <div class="modal-contenido">
+            <span class="cerrar-modal" onclick="cerrarModal('modalMartinez')">&times;</span>
+            <h2 class="modal-titulo">Maximiliano Hernández Martínez: El Dictador Teósofo</h2>            
+            <p class="modal-texto">General Maximiliano Hernández Martínez (1882-1966) gobernó El Salvador de 1931 a 1944, tras llegar al poder mediante un golpe de estado. Su gobierno autoritario es recordado por la represión del levantamiento campesino de 1932 (conocido como "La Matanza") y por sus peculiares creencias teosóficas.</p>
+            
+            <div class="info-adicional">
+                <h3 class="info-titulo">Características de su Gobierno</h3>
+                <ul>
+                    <li>Represión del levantamiento indígena-campesino de 1932</li>
+                    <li>Establecimiento de un régimen autoritario y personalista</li>
+                    <li>Políticas económicas durante la Gran Depresión</li>
+                    <li>Influencia de la teosofía en sus decisiones de gobierno</li>
+                    <li>Promulgación de algunas leyes laborales</li>
+                </ul>
+            </div>
+            
+            <div class="modal-galeria">
+                <div class="galeria-item">
+                    <img src="https://elfaro.net/get_img?ImageWidth=720&ImageId=8537" alt="La Matanza de 1932">
+                    <p class="descripcion-imagen">Represión de 1932</p>
+                </div>
+                <div class="galeria-item">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f8/Emperador_Maximiliano_I_de_Mexico.jpg/500px-Emperador_Maximiliano_I_de_Mexico.jpg" alt="Martínez y la teosofía">
+                    <p class="descripcion-imagen">Sus creencias teosóficas</p>
+                </div>
+                <div class="galeria-item">
+                    <img src="https://elespiritudel48.org/wp-content/gallery/huelga-de-brazos-caidos/gc242.jpg" alt="Huelga de brazos caídos">
+                    <p class="descripcion-imagen">Huelga que lo derrocó</p>
+                </div>
+            </div>
+            
+            <p class="modal-texto">Martínez fue derrocado en 1944 por una huelga general conocida como "Huelga de Brazos Caídos". Exiliado en Honduras, continuó escribiendo sobre teosofía hasta su muerte en 1966. Su gobierno marcó el inicio de una serie de regímenes militares que gobernarían El Salvador durante décadas, y la represión de 1932 dejó una profunda huella en la memoria histórica del país.</p>
+        </div>
+    </div>
+
+    <!-- Modal Arturo Ambrogi -->
+    <div id="modalAmbrogi" class="modal">
+        <div class="modal-contenido">
+            <span class="cerrar-modal" onclick="cerrarModal('modalAmbrogi')">&times;</span>
+            <h2 class="modal-titulo">Arturo Ambrogi: El Cronista del Trópico</h2>            
+            <p class="modal-texto">Arturo Ambrogi (1875-1936) fue un periodista y escritor salvadoreño, considerado uno de los precursores del modernismo literario en Centroamérica. Sus crónicas y relatos capturan con maestría la vida, paisajes y costumbres del El Salvador de su época.</p>
+            
+            <div class="info-adicional">
+                <h3 class="info-titulo">Obras Principales</h3>
+                <ul>
+                    <li><strong>Marginales de la vida</strong> (1895) - Su primera colección de cuentos</li>
+                    <li><strong>El Libro del Trópico</strong> (1907) - Crónicas sobre Centroamérica</li>
+                    <li><strong>Sensaciones del Japón y de la China</strong> (1915) - Relatos de viajes</li>
+                    <li><strong>El Jetón</strong> (1936) - Novela póstuma</li>
+                </ul>
+            </div>
+            
+            <div class="modal-galeria">
+                <div class="galeria-item">
+                    <img src="https://aeromall.com.sv/cdn/shop/products/ELLIBRODELTROPICO_66bab434-8686-40e4-b171-342330b64439.jpg?v=1710792200" alt="El Libro del Trópico">
+                    <p class="descripcion-imagen">Portada de El Libro del Trópico</p>
+                </div>
+                <div class="galeria-item">
+                    <img src="https://ninos.kiddle.co/images/1/1a/Arturo_Ambrog%C3%AD.jpg" alt="Ambrogi periodista">
+                    <p class="descripcion-imagen">Como director de Diario Latino</p>
+                </div>
+                <div class="galeria-item">
+                    <img src="https://cdn-pro.elsalvador.com/wp-content/uploads/2019/05/ambrogi1.jpg" alt="Casa de Ambrogi">
+                    <p class="descripcion-imagen">Su casa en San Salvador</p>
+                </div>
+            </div>
+            
+            <p class="modal-texto">Ambrogi fue también un destacado periodista, director del Diario Latino y corresponsal en Europa. Sus descripciones del paisaje salvadoreño y su estilo innovador influyeron en generaciones de escritores. Aunque poco conocido fuera de círculos literarios, su obra es considerada fundamental en la literatura centroamericana. El Premio Nacional de Cultura de El Salvador lleva su nombre.</p>
+        </div>
+    </div>
+
+    <!-- Modal Óscar Romero -->
+    <div id="modalRomero" class="modal">
+        <div class="modal-contenido">
+            <span class="cerrar-modal" onclick="cerrarModal('modalRomero')">&times;</span>
+            <h2 class="modal-titulo">Óscar Romero: La Voz de los Sin Voz</h2>            
+            <p class="modal-texto">Óscar Arnulfo Romero (1917-1980) fue arzobispo de San Salvador de 1977 hasta su asesinato en 1980. Defensor de los derechos humanos y de los pobres durante los turbulentos años previos a la guerra civil, se convirtió en símbolo de la lucha por la justicia social y fue canonizado por la Iglesia Católica en 2018.</p>
+            
+            <div class="info-adicional">
+                <h3 class="info-titulo">Cronología de su Ministerio</h3>
+                <ul>
+                    <li><strong>1977:</strong> Es nombrado arzobispo de San Salvador</li>
+                    <li><strong>1977:</strong> Asesinato de su amigo Rutilio Grande, que marca un cambio en su postura</li>
+                    <li><strong>1978-1980:</strong> Denuncia sistemática de violaciones a derechos humanos</li>
+                    <li><strong>24 marzo 1980:</strong> Es asesinado mientras oficia misa</li>
+                    <strong>2015:</strong> Beatificado por el Papa Francisco</li>
+                    <li><strong>2018:</strong> Canonizado como santo de la Iglesia Católica</li>
+                </ul>
+            </div>
+            
+            <div class="modal-galeria">
+                <div class="galeria-item">
+                    <img src="https://www.todoturismo.sv/custom/domain_1/image_files/sitemgr_photo_4181.jpg" alt="Romero oficiando misa">
+                    <p class="descripcion-imagen">En la Catedral de San Salvador</p>
+                </div>
+                <div class="galeria-item">
+                    <img src="https://ichef.bbci.co.uk/ace/ws/640/cpsprodpb/A69E/production/_103845624_gettyimages-863830160-1.jpg.webp" alt="Canonización de Romero">
+                    <p class="descripcion-imagen">Su canonización en 2018</p>
+                </div>
+                <div class="galeria-item">
+                    <img src="https://aica.org/imagenes/noticias/2021/la-capilla-donde-ocurrio-el-martirio-de-san-oscar-romero-llevara-su-nombre-GoRd.jpg" alt="Capilla Romero">
+                    <p class="descripcion-imagen">Capilla donde fue asesinado</p>
+                </div>
+            </div>
+            
+            <p class="modal-texto">Sus homilías radiales eran escuchadas por todo el país, denunciando la represión y llamando a la paz con justicia. Su asesinato aceleró el inicio de la guerra civil. Hoy es venerado como santo y su tumba en la Catedral de San Salvador es lugar de peregrinación. La Universidad Centroamericana (UCA) otorga el Premio Óscar Romero a defensores de derechos humanos.</p>
+        </div>
+    </div>
+
+    <!-- Modal Roque Dalton -->
+    <div id="modalDalton" class="modal">
+        <div class="modal-contenido">
+            <span class="cerrar-modal" onclick="cerrarModal('modalDalton')">&times;</span>
+            <h2 class="modal-titulo">Roque Dalton: El Poeta Revolucionario</h2>            
+            <p class="modal-texto">Roque Dalton (1935-1975) fue un poeta, ensayista y revolucionario salvadoreño, considerado uno de los más importantes escritores de América Latina. Su obra combina compromiso político con innovación literaria, humor y profundidad filosófica.</p>
+            
+            <div class="info-adicional">
+                <h3 class="info-titulo">Obras Destacadas</h3>
+                <ul>
+                    <li><strong>La ventana en el rostro</strong> (1961) - Primer poemario importante</li>
+                    <li><strong>Taberna y otros lugares</strong> (1969) - Premio Casa de las Américas</li>
+                    <li><strong>Las historias prohibidas del Pulgarcito</strong> (1974) - Ensayo histórico-poético</li>
+                    <li><strong>Poemas Clandestinos</strong> (1975) - Escritos durante su militancia</li>
+                </ul>
+            </div>
+            
+            <div class="modal-galeria">
+                <div class="galeria-item">
+                    <img src="https://eluniversitario.ues.edu.sv/wp-content/uploads/sites/11/2022/05/roque-dalton-1024x654-1.jpg" alt="Dalton joven">
+                    <p class="descripcion-imagen">En sus años universitarios</p>
+                </div>
+                <div class="galeria-item">
+                    <img src="https://guanacos.com/wp-content/uploads/2023/08/GUANACOS-ROQUE-DALTON-9.jpg" alt="Libros de Dalton">
+                    <p class="descripcion-imagen">Algunas de sus obras</p>
+                </div>
+                <div class="galeria-item">
+                    <img src="https://pbs.twimg.com/media/Fpqzt30X0AAU80v.jpg" alt="Mural de Dalton">
+                    <p class="descripcion-imagen">Mural en su honor</p>
+                </div>
+            </div>
+            
+            <p class="modal-texto">Militante de izquierda, fue miembro del Ejército Revolucionario del Pueblo (ERP). Murió ejecutado por sus propios compañeros en 1975 en circunstancias controvertidas. A pesar de su corta vida, dejó una obra literaria vasta e influyente. El Premio Centroamericano de Literatura Roque Dalton lleva su nombre, y su poesía sigue siendo estudiada y celebrada internacionalmente.</p>
+        </div>
+    </div>
+
+    <!-- Modal Prudencia Ayala -->
+    <div id="modalAyala" class="modal">
+        <div class="modal-contenido">
+            <span class="cerrar-modal" onclick="cerrarModal('modalAyala')">&times;</span>
+            <h2 class="modal-titulo">Prudencia Ayala: La Pionera Feminista</h2>            
+            <p class="modal-texto">Prudencia Ayala (1885-1936) fue una escritora, activista y pionera feminista salvadoreña. De origen indígena y humilde, sin educación formal, se convirtió en una voz destacada a favor de los derechos de la mujer y en 1930 se postuló a la presidencia de la República, desafiando las leyes que prohibían a las mujeres participar en política.</p>
+            
+            <div class="info-adicional">
+                <h3 class="info-titulo">Plataforma Política (1930)</h3>
+                <ul>
+                    <li>Derecho al voto y participación política de las mujeres</li>
+                    <li>Apoyo a los sindicatos y derechos laborales</li>
+                    <li>Honradez en la administración pública</li>
+                    <li>Reconocimiento de los hijos ilegítimos</li>
+                    <li>Respeto a la libertad de culto</li>
+                </ul>
+            </div>
+            
+            <div class="modal-galeria">
+                <div class="galeria-item">
+                    <img src="https://cdn-pro.elsalvador.com/wp-content/uploads/2023/11/Predicciones-Prudencia-Ayala.jpg" alt="Ayala periodista">
+                    <p class="descripcion-imagen">Como escritora y periodista</p>
+                </div>
+                <div class="galeria-item">
+                    <img src="https://pbs.twimg.com/media/EvgQYTAXIAQjsZu.jpg:large" alt="Ayala candidata">
+                    <p class="descripcion-imagen">Durante su campaña política</p>
+                </div>
+                <div class="galeria-item">
+                    <img src="https://www.contrapunto.com.sv/wp-content/uploads/2025/03/img_6863-scaled.jpeg" alt="Monumento a Ayala">
+                    <p class="descripcion-imagen">Monumento en su honor</p>
+                </div>
+            </div>
+            
+            <p class="modal-texto">Aunque su candidatura fue rechazada por la Corte Suprema, su valiente gesto abrió camino para futuras generaciones de mujeres. Autora de libros como "Inmortal, amores de loca" y "Payaso literario en combate", también fundó el periódico "Redención Femenina". Hoy es reconocida como precursora del feminismo en El Salvador y su imagen aparece en los billetes de 25 colones.</p>
+        </div>
+    </div>
+
+    <!-- Pie de página -->
+    <footer class="pie-pagina">
+        <div class="contenido-pie">
+            <div class="redes-sociales">
+                <a href="#" class="icono-red"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" class="icono-red"><i class="fab fa-twitter"></i></a>
+                <a href="#" class="icono-red"><i class="fab fa-instagram"></i></a>
+                <a href="#" class="icono-red"><i class="fab fa-youtube"></i></a>
+            </div>
+            <div class="derechos">
+                <p>&copy; 2025 Historia de El Salvador. Todos los derechos de propiedad intelectual e industrial reservados.</p>
+                <p>Producido y auspiciado por el Ministerio de Cultura de la República de El Salvador.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Botón flotante -->
+    <div class="boton-flotante" id="btnVolverArriba">
+        <i class="fas fa-arrow-up"></i>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Animaciones al hacer scroll
+            function animarAlScroll() {
+                const elementos = document.querySelectorAll('.aparecer');
+                
+                elementos.forEach(elemento => {
+                    const posicionElemento = elemento.getBoundingClientRect().top;
+                    const posicionPantalla = window.innerHeight / 1.2;
+                    
+                    if (posicionElemento < posicionPantalla) {
+                        elemento.classList.add('visible');
+                    }
+                });
+            }
+            
+            window.addEventListener('scroll', animarAlScroll);
+            animarAlScroll(); // Ejecutar al cargar
+            
+            // Botón volver arriba
+            const btnVolverArriba = document.getElementById('btnVolverArriba');
+            
+            window.addEventListener('scroll', function() {
+                if (window.pageYOffset > 300) {
+                    btnVolverArriba.style.display = 'flex';
+                } else {
+                    btnVolverArriba.style.display = 'none';
+                }
+            });
+            
+            btnVolverArriba.addEventListener('click', function() {
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            });
+            
+            // Filtro de personajes por época
+            const botonesEpoca = document.querySelectorAll('.boton-epoca');
+            const personajes = document.querySelectorAll('.personaje-card');
+            
+            botonesEpoca.forEach(boton => {
+                boton.addEventListener('click', function() {
+                    // Quitar clase activo de todos los botones
+                    botonesEpoca.forEach(btn => btn.classList.remove('activo'));
+                    // Agregar clase activo al botón clickeado
+                    this.classList.add('activo');
+                    
+                    const epoca = this.getAttribute('data-epoca');
+                    
+                    personajes.forEach(personaje => {
+                        if (epoca === 'todos' || personaje.getAttribute('data-epoca') === epoca) {
+                            personaje.style.display = 'block';
+                        } else {
+                            personaje.style.display = 'none';
+                        }
+                    });
+                });
+            });
+            
+            // Efecto hover en botones
+            const botonesExplorar = document.querySelectorAll('.boton-explorar');
+            
+            botonesExplorar.forEach(boton => {
+                boton.addEventListener('mouseenter', function() {
+                    this.querySelector('i').style.transform = 'translateX(5px)';
+                });
+                
+                boton.addEventListener('mouseleave', function() {
+                    this.querySelector('i').style.transform = 'translateX(0)';
+                });
+            });
+        });
+
+        // Funciones para los modales
+        function abrirModal(idModal) {
+            document.getElementById(idModal).style.display = 'block';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function cerrarModal(idModal) {
+            document.getElementById(idModal).style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        // Cerrar modal al hacer clic fuera del contenido
+        window.onclick = function(event) {
+            if (event.target.className === 'modal') {
+                event.target.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            }
+        }
+    </script>
+</body>
+</html>

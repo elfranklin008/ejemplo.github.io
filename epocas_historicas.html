@@ -1,0 +1,1636 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Épocas Históricas de El Salvador | Cronología Completa</title>
+    <style>
+        :root {
+            --azul-anil: #1A3E72;
+            --blanco-roto: #F5F5F5;
+            --verde-volcan: #2E5A4A;
+            --dorado-maya: #D4AF37;
+            --rojo-coral: #E74C3C;
+            --tierra-oscura: #5C4D3D;
+            --texto-oscuro: #333333;
+            --texto-claro: #FFFFFF;
+            --morado-indigena: #5D3F6A;
+            --cafe-colonial: #8B5A2B;
+            --azul-independencia: #1E5F8C;
+            --gris-moderno: #6D7B8D;
+        }
+
+        @keyframes flotar {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+            100% { transform: translateY(0px); }
+        }
+
+        @keyframes latido {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes brillo {
+            0% { box-shadow: 0 0 10px rgba(212, 175, 55, 0.5); }
+            50% { box-shadow: 0 0 30px rgba(212, 175, 55, 0.9); }
+            100% { box-shadow: 0 0 10px rgba(212, 175, 55, 0.5); }
+        }
+
+        @keyframes aparecer {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes rotar {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        body {
+            font-family: 'Old Standard TT', serif;
+            color: var(--texto-oscuro);
+            margin: 0;
+            padding: 0;
+            position: relative;
+            overflow-x: hidden;
+            line-height: 1.6;
+            scroll-behavior: smooth;
+            background-color: var(--blanco-roto);
+            background-image: url('https://www.transparenttextures.com/patterns/cream-paper.png');
+        }
+
+        .textura-fondo {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('https://www.transparenttextures.com/patterns/old-map.png');
+            opacity: 0.1;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        /* Hero Section */
+        .hero-epocas {
+            background: linear-gradient(135deg, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)), 
+                        url('https://deih43ym53wif.cloudfront.net/large_mayan-pyramid-tazumal-el-salvador-shutterstock_1302181369.jpg_f72efcd375.jpg') center/cover no-repeat;
+            color: var(--dorado-maya);
+            text-align: center;
+            padding: 8rem 1rem 12rem;
+            position: relative;
+            clip-path: polygon(0 0, 100% 0, 100% 90%, 0 100%);
+            margin-bottom: 5rem;
+            overflow: hidden;
+        }
+
+        .hero-epocas::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at center, transparent 0%, rgba(0,0,0,0.7) 100%);
+            z-index: 0;
+        }
+
+        .hero-contenido {
+            max-width: 800px;
+            margin: 0 auto;
+            animation: aparecer 1.5s ease-out;
+            position: relative;
+            z-index: 2;
+        }
+
+        .titulo-principal {
+            font-family: 'Cinzel Decorative', cursive;
+            font-size: 4.5rem;
+            margin: 0 0 1.5rem;
+            text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.7);
+            letter-spacing: 2px;
+            color: var(--dorado-maya);
+            position: relative;
+            display: inline-block;
+            animation: latido 4s infinite;
+        }
+
+        .titulo-principal::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80%;
+            height: 3px;
+            background: linear-gradient(to right, transparent, var(--dorado-maya), transparent);
+        }
+
+        .subtitulo-hero {
+            font-family: 'Marcellus SC', serif;
+            font-size: 1.8rem;
+            font-style: italic;
+            color: var(--dorado-maya);
+            background: rgba(0, 0, 0, 0.6);
+            display: inline-block;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            border: 2px solid var(--dorado-maya);
+            position: relative;
+            backdrop-filter: blur(5px);
+            animation: flotar 3s ease-in-out infinite;
+        }
+
+        .subtitulo-hero::before, .subtitulo-hero::after {
+            content: '✧';
+            color: var(--dorado-maya);
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+
+        .subtitulo-hero::before { left: 10px; }
+        .subtitulo-hero::after { right: 10px; }
+
+        /* Navegación */
+        .navegacion {
+            background: linear-gradient(to right, var(--azul-anil), var(--verde-volcan));
+            padding: 1.2rem 0;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(5px);
+        }
+
+        .menu {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .menu li {
+            margin: 0 1.2rem;
+            position: relative;
+        }
+
+        .enlace-menu {
+            color: var(--blanco-roto);
+            text-decoration: none;
+            font-family: 'Marcellus SC', serif;
+            font-size: 1.1rem;
+            letter-spacing: 1px;
+            padding: 0.6rem 1.2rem;
+            border-radius: 30px;
+            transition: all 0.3s ease;
+            position: relative;
+            display: inline-block;
+            overflow: hidden;
+        }
+
+        .enlace-menu::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 2px;
+            background-color: var(--dorado-maya);
+            transition: all 0.3s ease;
+        }
+
+        .enlace-menu:hover {
+            background: rgba(212, 175, 55, 0.2);
+            color: var(--dorado-maya);
+            transform: translateY(-3px);
+        }
+
+        .enlace-menu:hover::before {
+            width: 70%;
+        }
+
+        /* Contenido principal */
+        .contenido-principal {
+            max-width: 1200px;
+            margin: 3rem auto;
+            padding: 0 1.5rem;
+        }
+
+        /* Sección introductoria */
+        .seccion-intro {
+            text-align: center;
+            margin-bottom: 5rem;
+            position: relative;
+            background: rgba(245, 245, 245, 0.9);
+            padding: 4rem 2rem;
+            border-radius: 15px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+        }
+
+        .seccion-intro::before {
+            content: '';
+            position: absolute;
+            top: -50px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 200px;
+            height: 200px;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.2) 0%, transparent 70%);
+            z-index: -1;
+            animation: brillo 4s infinite;
+        }
+
+        .titulo-seccion {
+            font-family: 'Cinzel Decorative', cursive;
+            color: var(--azul-anil);
+            font-size: 2.8rem;
+            margin-bottom: 2rem;
+            position: relative;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+            background: linear-gradient(to right, var(--azul-anil), var(--verde-volcan));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: inline-block;
+        }
+
+        .titulo-seccion::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 150px;
+            height: 4px;
+            background: linear-gradient(to right, var(--azul-anil), var(--dorado-maya));
+            border-radius: 2px;
+        }
+
+        .texto-intro {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto 3rem;
+            line-height: 1.8;
+            animation: aparecer 1.5s ease-out;
+            position: relative;
+            padding: 2rem;
+            background: rgba(255, 255, 255, 0.7);
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            border-left: 5px solid var(--dorado-maya);
+        }
+
+        /* Sección de épocas históricas */
+        .epocas-historicas {
+            margin: 6rem 0;
+        }
+
+        .epoca-container {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            margin-bottom: 5rem;
+            position: relative;
+            min-height: 500px;
+            background: rgba(245, 245, 245, 0.9);
+            border-radius: 15px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            transition: all 0.5s ease;
+        }
+
+        .epoca-container:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.2);
+        }
+
+        .epoca-container:nth-child(even) {
+            flex-direction: row-reverse;
+        }
+
+        .epoca-info {
+            flex: 1;
+            min-width: 300px;
+            padding: 3rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .epoca-imagen {
+            flex: 1;
+            min-width: 300px;
+            height: 800px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .epoca-imagen img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.8s ease;
+        }
+
+        .epoca-imagen:hover img {
+            transform: scale(1.1);
+        }
+
+        .epoca-titulo {
+            font-family: 'Cinzel Decorative', cursive;
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .epoca-titulo::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(to right, currentColor, transparent);
+        }
+
+        .epoca-subtitulo {
+            font-family: 'Marcellus SC', serif;
+            font-size: 1.3rem;
+            color: var(--texto-oscuro);
+            margin-bottom: 2rem;
+            font-style: italic;
+            background: rgba(255, 255, 255, 0.7);
+            display: inline-block;
+            padding: 0.5rem 1.5rem;
+            border-radius: 30px;
+            border: 1px solid rgba(0, 0, 0, 0.1);
+        }
+
+        .epoca-descripcion {
+            margin-bottom: 2rem;
+            line-height: 1.8;
+            font-size: 1.1rem;
+        }
+
+        .epoca-datos {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .dato-epoca {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            border-left: 4px solid var(--dorado-maya);
+            transition: all 0.3s ease;
+        }
+
+        .dato-epoca:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            border-left-color: var(--rojo-coral);
+        }
+
+        .dato-titulo {
+            font-family: 'Marcellus SC', serif;
+            color: var(--azul-anil);
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        .dato-valor {
+            font-weight: bold;
+            color: var(--texto-oscuro);
+        }
+
+        /* Estilos específicos para cada época */
+        .precolombina .epoca-titulo {
+            color: var(--morado-indigena);
+        }
+
+        .precolombina .epoca-imagen::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, rgba(93, 63, 106, 0.3), transparent);
+            z-index: 1;
+        }
+
+        .colonial .epoca-titulo {
+            color: var(--cafe-colonial);
+        }
+
+        .colonial .epoca-imagen::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, rgba(139, 90, 43, 0.3), transparent);
+            z-index: 1;
+        }
+
+        .independencia .epoca-titulo {
+            color: var(--azul-independencia);
+        }
+
+        .independencia .epoca-imagen::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, rgba(30, 95, 140, 0.3), transparent);
+            z-index: 1;
+        }
+
+        .moderna .epoca-titulo {
+            color: var(--gris-moderno);
+        }
+
+        .moderna .epoca-imagen::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, rgba(109, 123, 141, 0.3), transparent);
+            z-index: 1;
+        }
+
+        /* Elementos decorativos */
+        .decoracion-epoca {
+            position: absolute;
+            z-index: 1;
+            opacity: 0.1;
+        }
+
+        .decoracion-1 {
+            top: -50px;
+            left: -50px;
+            width: 200px;
+            height: 200px;
+            background: url('https://upload.wikimedia.org/wikipedia/commons/thumb/5/5a/Maya.svg/1200px-Maya.svg.png') center/contain no-repeat;
+            animation: rotar 30s linear infinite;
+        }
+
+        .decoracion-2 {
+            bottom: -50px;
+            right: -50px;
+            width: 200px;
+            height: 200px;
+            background: url('https://upload.wikimedia.org/wikipedia/commons/thumb/5/5a/Maya.svg/1200px-Maya.svg.png') center/contain no-repeat;
+            animation: rotar 40s linear infinite reverse;
+        }
+
+        /* Sección de gobiernos históricos */
+        .gobiernos-historicos {
+            background: rgba(245, 245, 245, 0.9);
+            padding: 4rem 2rem;
+            border-radius: 15px;
+            margin: 5rem 0;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+        }
+
+        .lista-gobiernos {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .gobierno-item {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .gobierno-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .gobierno-imagen {
+            height: 300px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .gobierno-imagen img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.8s ease;
+        }
+
+        .gobierno-item:hover .gobierno-imagen img {
+            transform: scale(1.1);
+        }
+
+        .gobierno-contenido {
+            padding: 1.5rem;
+        }
+
+        .gobierno-periodo {
+            font-family: 'Marcellus SC', serif;
+            color: var(--dorado-maya);
+            margin-bottom: 0.5rem;
+            font-size: 1rem;
+        }
+
+        .gobierno-nombre {
+            font-family: 'Cinzel Decorative', cursive;
+            color: var(--azul-anil);
+            margin: 0.5rem 0;
+            font-size: 1.4rem;
+            transition: all 0.3s ease;
+        }
+
+        .gobierno-item:hover .gobierno-nombre {
+            color: var(--rojo-coral);
+        }
+
+        .gobierno-descripcion {
+            font-size: 0.95rem;
+            line-height: 1.6;
+            color: var(--texto-oscuro);
+        }
+
+        .badge-epoca {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: rgba(0, 0, 0, 0.7);
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-family: 'Marcellus SC', serif;
+            font-size: 0.8rem;
+            z-index: 2;
+        }
+
+        /* Sección del escudo nacional */
+        .escudo-nacional {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            margin: 5rem 0;
+            background: linear-gradient(135deg, rgba(26, 62, 114, 0.1), rgba(212, 175, 55, 0.1));
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .escudo-info {
+            flex: 1;
+            min-width: 300px;
+            padding: 3rem;
+        }
+
+        .escudo-imagen {
+            flex: 1;
+            min-width: 300px;
+            height: 400px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            background: rgb(230, 227, 220, 1);
+        }
+
+        .escudo-imagen img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+            filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.3));
+            transition: transform 0.5s ease;
+        }
+
+        .escudo-imagen:hover img {
+            transform: scale(1.05);
+        }
+
+        .lista-evolucion {
+            margin-top: 2rem;
+        }
+
+        .evolucion-item {
+            margin-bottom: 1.5rem;
+            position: relative;
+            padding-left: 2rem;
+        }
+
+        .evolucion-item::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0.5rem;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--dorado-maya);
+        }
+
+        .evolucion-periodo {
+            font-weight: bold;
+            color: var(--azul-anil);
+        }
+
+        /* Sección de economía histórica */
+        .economia-historica {
+            background: rgba(245, 245, 245, 0.9);
+            padding: 4rem 2rem;
+            border-radius: 15px;
+            margin: 5rem 0;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .productos-historicos {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .producto-item {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .producto-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .producto-imagen {
+            height: 190px;
+            overflow: hidden;
+        }
+
+        .producto-imagen img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.8s ease;
+        }
+
+        .producto-item:hover .producto-imagen img {
+            transform: scale(1.1);
+        }
+
+        .producto-contenido {
+            padding: 1.5rem;
+        }
+
+        .producto-nombre {
+            font-family: 'Cinzel Decorative', cursive;
+            color: var(--azul-anil);
+            margin: 0 0 0.5rem;
+            font-size: 1.3rem;
+        }
+
+        .producto-epoca {
+            font-family: 'Marcellus SC', serif;
+            color: var(--dorado-maya);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .producto-descripcion {
+            font-size: 0.95rem;
+            line-height: 1.6;
+            color: var(--texto-oscuro);
+        }
+
+        /* Pie de página */
+        .pie-pagina {
+            background: linear-gradient(to right, var(--tierra-oscura), var(--verde-volcan));
+            color: var(--blanco-roto);
+            padding: 5rem 1rem 3rem;
+            margin-top: 6rem;
+            text-align: center;
+            position: relative;
+            clip-path: polygon(0 10%, 100% 0, 100% 100%, 0 100%);
+        }
+
+        .pie-pagina::before {
+            content: '';
+            position: absolute;
+            top: -50px;
+            left: 0;
+            width: 100%;
+            height: 100px;
+            background: url('https://www.transparenttextures.com/patterns/old-wall.png');
+            opacity: 0.1;
+        }
+
+        .contenido-pie {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .redes-sociales {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .icono-red {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: var(--blanco-roto);
+            transition: all 0.3s ease;
+        }
+
+        .icono-red:hover {
+            background: var(--rojo-coral);
+            transform: translateY(-5px) rotate(10deg);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .derechos {
+            padding-top: 2rem;
+            border-top: 1px solid rgba(212, 175, 55, 0.2);
+            font-size: 0.9rem;
+            color: var(--dorado-maya);
+        }
+
+        .derechos p {
+            margin: 0.5rem 0;
+        }
+
+        /* Botón flotante */
+        .boton-flotante {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(to bottom right, var(--rojo-coral), var(--dorado-maya));
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            box-shadow: 0 5px 20px rgba(231, 76, 60, 0.5);
+            cursor: pointer;
+            z-index: 99;
+            transition: all 0.3s ease;
+            animation: flotar 2s ease-in-out infinite;
+        }
+
+        .boton-flotante:hover {
+            transform: scale(1.1) rotate(90deg);
+            box-shadow: 0 8px 25px rgba(231, 76, 60, 0.7);
+        }
+
+        /* Botones */
+        .boton-explorar {
+            background: linear-gradient(to right, var(--azul-anil), var(--verde-volcan));
+            color: var(--blanco-roto);
+            border: none;
+            padding: 0.8rem 1.8rem;
+            font-family: 'Marcellus SC', serif;
+            font-size: 1rem;
+            cursor: pointer;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.8rem;
+            box-shadow: 0 4px 15px rgba(26, 62, 114, 0.4);
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .boton-explorar::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to right, var(--rojo-coral), var(--dorado-maya));
+            transition: all 0.4s ease;
+            z-index: -1;
+        }
+
+        .boton-explorar:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(231, 76, 60, 0.4);
+        }
+
+        .boton-explorar:hover::before {
+            left: 0;
+        }
+
+        /* Animaciones al scroll */
+        .aparecer {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.8s ease;
+        }
+
+        .visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            z-index: 1000;
+            overflow-y: auto;
+            backdrop-filter: blur(5px);
+        }
+
+        .modal-contenido {
+            background: var(--blanco-roto);
+            margin: 5% auto;
+            padding: 3rem;
+            border-radius: 15px;
+            max-width: 800px;
+            width: 90%;
+            box-shadow: 0 10px 50px rgba(0, 0, 0, 0.5);
+            position: relative;
+            animation: aparecer 0.5s ease-out;
+            border: 2px solid var(--dorado-maya);
+        }
+
+        .cerrar-modal {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 2rem;
+            color: var(--rojo-coral);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .cerrar-modal:hover {
+            transform: rotate(90deg);
+            color: var(--azul-anil);
+        }
+
+        .modal-titulo {
+            font-family: 'Cinzel Decorative', cursive;
+            color: var(--azul-anil);
+            font-size: 2.2rem;
+            margin-bottom: 1.5rem;
+            text-align: center;
+            position: relative;
+        }
+
+        .modal-titulo::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 3px;
+            background: linear-gradient(to right, var(--azul-anil), var(--dorado-maya));
+        }
+
+        .modal-imagen {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin: 1.5rem 0;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .modal-texto {
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-galeria {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .galeria-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+
+        .galeria-item img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            margin-bottom: 0.5rem;
+        }
+
+        .galeria-item:hover img {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .descripcion-imagen {
+            text-align: center;
+            font-size: 0.9rem;
+            color: var(--azul-anil);
+            font-family: 'Marcellus SC', serif;
+            margin-top: 0.5rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .titulo-principal {
+                font-size: 3.8rem;
+            }
+            
+            .epoca-container {
+                flex-direction: column;
+            }
+            
+            .epoca-container:nth-child(even) {
+                flex-direction: column;
+            }
+            
+            .epoca-imagen {
+                width: 100%;
+                height: 400px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero-epocas {
+                padding: 6rem 1rem 8rem;
+            }
+            
+            .titulo-principal {
+                font-size: 2.8rem;
+            }
+            
+            .subtitulo-hero {
+                font-size: 1.3rem;
+                padding: 0.8rem 1.5rem;
+            }
+            
+            .epoca-titulo {
+                font-size: 2rem;
+            }
+            
+            .epoca-subtitulo {
+                font-size: 1.1rem;
+            }
+            
+            .lista-gobiernos {
+                grid-template-columns: 1fr;
+            }
+            
+            .modal-contenido {
+                padding: 2rem 1.5rem;
+            }
+            
+            .modal-titulo {
+                font-size: 1.8rem;
+            }
+
+            .modal-galeria {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .titulo-principal {
+                font-size: 2.2rem;
+            }
+            
+            .subtitulo-hero {
+                font-size: 1rem;
+                padding: 0.6rem 1.2rem;
+            }
+            
+            .epoca-titulo {
+                font-size: 1.8rem;
+            }
+            
+            .epoca-imagen {
+                height: 300px;
+            }
+            
+            .texto-intro {
+                padding: 1rem;
+            }
+            
+            .modal-contenido {
+                margin: 10% auto;
+                width: 95%;
+                padding: 1.5rem 1rem;
+            }
+            
+            .modal-imagen {
+                height: 200px;
+            }
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Old+Standard+TT:wght@400;700&family=Marcellus+SC&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <div class="textura-fondo"></div>
+    
+    <!-- Hero Section -->
+    <section class="hero-epocas">
+        <div class="hero-contenido">
+            <h1 class="titulo-principal">ÉPOCAS HISTÓRICAS</h1>
+            <p class="subtitulo-hero">CRONOLOGÍA COMPLETA DE EL SALVADOR</p>
+        </div>
+    </section>
+
+    <!-- Navegación -->
+    <nav class="navegacion">
+        <ul class="menu">
+            <li><a href="index.html" class="enlace-menu">Inicio</a></li>
+            <li><a href="epocas_historicas.html" class="enlace-menu">Épocas Históricas</a></li>
+            <li><a href="personajes_historicos.html" class="enlace-menu">Personajes Históricos</a></li>
+            <li><a href="cultura.html" class="enlace-menu">Cultura</a></li> <!-- Nuevo enlace -->
+        </ul>
+    </nav>
+
+    <!-- Contenido Principal -->
+    <main class="contenido-principal">
+        <!-- Sección introductoria -->
+        <section class="seccion-intro">
+            <h2 class="titulo-seccion">Explora Nuestra Historia</h2>
+            <p class="texto-intro">La historia de El Salvador es un fascinante viaje a través del tiempo, donde cada época ha dejado su huella imborrable en nuestra identidad nacional. Esta página está dedicada exclusivamente a presentar la evolución cronológica de nuestro país, desde los primeros asentamientos indígenas hasta la época contemporánea, con información detallada y rigurosa que no encontrarás en nuestra página de inicio.</p>
+        </section>
+
+        <!-- Época Precolombina -->
+        <section class="epocas-historicas">
+            <div class="epoca-container precolombina aparecer">
+                <div class="decoracion-epoca decoracion-1"></div>
+                <div class="decoracion-epoca decoracion-2"></div>
+                
+                <div class="epoca-info">
+                    <h3 class="epoca-titulo">Época Precolombina: Configuración del Territorio y Legado</h3>
+                    <p class="epoca-subtitulo">(900 d.C. - 1524)</p>
+                    <p class="epoca-descripcion">Mucho antes de la llegada de los europeos, el territorio que hoy conocemos como El Salvador fue hogar de diversas y complejas civilizaciones indígenas. Estos pueblos, entre los que destacaban los Pipiles, Lencas y Mayas, no solo habitaron la tierra, sino que la transformaron, desarrollando sofisticados sistemas agrícolas que les permitieron sostener grandes poblaciones y establecer importantes centros urbanos. Su profundo conocimiento del entorno natural les permitió aprovechar los recursos de forma sostenible, dejando un legado visible en la topografía del país y en la base de su estructura geográfica.</p>
+                    
+                    <div class="epoca-datos">
+                        <div class="dato-epoca">
+                            <h4 class="dato-titulo">Civilizaciones Principales</h4>
+                            <p class="dato-valor">Pipiles (Nahua), Lencas, Mayas (en la zona occidental)</p>
+                        </div>
+                        <div class="dato-epoca">
+                            <h4 class="dato-titulo">Organización Política</h4>
+                            <p class="dato-valor">Señoríos independientes confederados en Cuzcatlán</p>
+                        </div>
+                        <div class="dato-epoca">
+                            <h4 class="dato-titulo">Economía</h4>
+                            <p class="dato-valor">Agricultura (maíz, cacao, algodón), comercio, artesanía</p>
+                        </div>
+                        <div class="dato-epoca">
+                            <h4 class="dato-titulo">Legado Cultural</h4>
+                            <p class="dato-valor">Náhuat, gastronomía, toponimia, tradiciones</p>
+                        </div>
+                    </div>
+                    
+                    <button class="boton-explorar" onclick="abrirModal('modalPrecolombina')">Más sobre esta época <i class="fas fa-book-open"></i></button>
+                </div>
+                
+                <div class="epoca-imagen">
+                    <img src="https://www.cultura.gob.sv/wp-content/uploads/2023/05/TAZUMAL.jpg" alt="Época Precolombina">
+                </div>
+            </div>
+
+            <!-- Período Colonial -->
+            <div class="epoca-container colonial aparecer">
+                <div class="epoca-info">
+                    <h3 class="epoca-titulo">Período Colonial: La Reconfiguración de la Sociedad y la Economía</h3>
+                    <p class="epoca-subtitulo">(1524 - 1821)</p>
+                    <p class="epoca-descripcion">La llegada de los conquistadores españoles en 1524 transformó radicalmente El Salvador, imponiendo nuevas estructuras políticas y económicas. Este periodo vio la creación de la Intendencia de San Salvador y un drástico descenso de la población indígena debido a enfermedades y explotación. Se establecieron sistemas de encomiendas y repartimientos, redefiniendo el trabajo y la propiedad de la tierra, lo que sentó las bases de una sociedad estratificada. Económicamente, la colonia se centró en la producción de añil, que impulsó un sistema agrícola intensivo y consolidó el latifundio.</p>
+                    
+                    <div class="epoca-datos">
+                        <div class="dato-epoca">
+                            <h4 class="dato-titulo">Acontecimiento Clave</h4>
+                            <p class="dato-valor">Fundación de San Salvador (1525, 1528, 1545)</p>
+                        </div>
+                        <div class="dato-epoca">
+                            <h4 class="dato-titulo">Producto Principal</h4>
+                            <p class="dato-valor">Añil (tinte azul para la industria textil europea)</p>
+                        </div>
+                        <div class="dato-epoca">
+                            <h4 class="dato-titulo">Organización Política</h4>
+                            <p class="dato-valor">Alcaldía Mayor de San Salvador (dependiente de Guatemala)</p>
+                        </div>
+                        <div class="dato-epoca">
+                            <h4 class="dato-titulo">Rebeliones</h4>
+                            <p class="dato-valor">Levantamientos indígenas (1537, 1811)</p>
+                        </div>
+                    </div>
+                    
+                    <button class="boton-explorar" onclick="abrirModal('modalColonial')">Más sobre esta época <i class="fas fa-book-open"></i></button>
+                </div>
+                
+                <div class="epoca-imagen">
+                    <img src="https://iglesiacatolicadeconchagua.home.blog/wp-content/uploads/2018/11/1449685328333.jpg" alt="Período Colonial">
+                </div>
+            </div>
+
+            <!-- Independencia y Siglo XIX -->
+            <div class="epoca-container independencia aparecer">
+                <div class="epoca-info">
+                    <h3 class="epoca-titulo">Independencia y Siglo XIX: Los Desafíos de la Nación Naciente</h3>
+                    <p class="epoca-subtitulo">(1821 - 1900)</p>
+                    <p class="epoca-descripcion">El siglo XIX en El Salvador estuvo marcado por la ardua búsqueda de identidad nacional tras la independencia de 1821. La región experimentó inestabilidad con el fallido proyecto de la Federación Centroamericana, seguido de décadas de conflictos internos entre liberales y conservadores desde la consolidación definitiva en 1841. En este turbulento escenario, el café emergió como el nuevo motor económico, transformando la estructura agraria y concentrando la tierra en una incipiente oligarquía. Esta "aristocracia del café" ejerció gran influencia política, privatizando tierras comunales y profundizando las desigualdades sociales, sentando las bases de la economía moderna del país.</p>
+                    
+                    <div class="epoca-datos">
+                        <div class="dato-epoca">
+                            <h4 class="dato-titulo">Independencia</h4>
+                            <p class="dato-valor">15 septiembre 1821 (Acta de Independencia)</p>
+                        </div>
+                        <div class="dato-epoca">
+                            <h4 class="dato-titulo">República</h4>
+                            <p class="dato-valor">Constitución de 1841 (primera como nación soberana)</p>
+                        </div>
+                        <div class="dato-epoca">
+                            <h4 class="dato-titulo">Economía</h4>
+                            <p class="dato-valor">Café (desde 1850), sustituyendo al añil</p>
+                        </div>
+                        <div class="dato-epoca">
+                            <h4 class="dato-titulo">Conflicto</h4>
+                            <p class="dato-valor">Guerra contra Honduras (1969, "Guerra del Fútbol")</p>
+                        </div>
+                    </div>
+                    
+                    <button class="boton-explorar" onclick="abrirModal('modalIndependencia')">Más sobre esta época <i class="fas fa-book-open"></i></button>
+                </div>
+                
+                <div class="epoca-imagen">
+                    <img src="https://guanacos.com/wp-content/uploads/2023/02/GUANACOS-PRIMER-GRITO-DE-INDEPENDENCIA-EN-EL-SALVADOR-3-1024x529.jpg" alt="Independencia y Siglo XIX">
+                </div>
+            </div>
+
+            <!-- Época Moderna -->
+            <div class="epoca-container moderna aparecer">
+                <div class="epoca-info">
+                    <h3 class="epoca-titulo">Época Moderna (Siglo XX y XXI): Transformación, Conflicto y Reconstrucción</h3>
+                    <p class="epoca-subtitulo">(Siglo XX y XXI)</p>
+                    <p class="epoca-descripcion">El siglo XX en El Salvador fue de grandes transformaciones y conflictos. Se consolidó la oligarquía cafetalera y regímenes militares, lo que llevó a la Matanza de 1932, una represión brutal que afianzó el autoritarismo. Las crecientes desigualdades y la falta de libertades detonaron la Guerra Civil (1980-1992), un conflicto devastador. Los Acuerdos de Paz en 1992 abrieron la vía a la democratización y reconciliación. Sin embargo, el siglo XXI enfrenta aún profundos desafíos sociales como la violencia de pandillas y la migración masiva.</p>
+                    
+                    <div class="epoca-datos">
+                        <div class="dato-epoca">
+                            <h4 class="dato-titulo">Dictadura</h4>
+                            <p class="dato-valor">Maximiliano Hernández Martínez (1931-1944)</p>
+                        </div>
+                        <div class="dato-epoca">
+                            <h4 class="dato-titulo">Conflicto</h4>
+                            <p class="dato-valor">Guerra Civil (1980-1992, ~75,000 muertos)</p>
+                        </div>
+                        <div class="dato-epoca">
+                            <h4 class="dato-titulo">Paz</h4>
+                            <p class="dato-valor">Acuerdos de Chapultepec (16 enero 1992)</p>
+                        </div>
+                        <div class="dato-epoca">
+                            <h4 class="dato-titulo">Actualidad</h4>
+                            <p class="dato-valor">Democracia, dolarización (2001), desafíos sociales</p>
+                        </div>
+                    </div>
+                    
+                    <button class="boton-explorar" onclick="abrirModal('modalModerna')">Más sobre esta época <i class="fas fa-book-open"></i></button>
+                </div>
+                
+                <div class="epoca-imagen">
+                    <img src="https://www.elmanualdelconstructor.com/wp-content/uploads/2021/01/dalia.jpg" alt="Época Moderna">
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección de gobiernos históricos -->
+        <section class="gobiernos-historicos aparecer">
+            <h2 class="titulo-seccion">Gobiernos y Líderes Históricos</h2>
+            <p class="texto-intro">A lo largo de su historia, El Salvador ha tenido gobernantes que marcaron el rumbo del país. Estos son algunos de los más relevantes organizados por período histórico:</p>
+            
+            <div class="lista-gobiernos">
+                <!-- Gobierno 1 -->
+                <div class="gobierno-item">
+                    <div class="gobierno-imagen">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/97/Painting_of_Jose_Matias_Delgado.jpg/250px-Painting_of_Jose_Matias_Delgado.jpg" alt="José Matías Delgado">
+                        <div class="badge-epoca">Independencia</div>
+                    </div>
+                    <div class="gobierno-contenido">
+                        <p class="gobierno-periodo">1811-1832</p>
+                        <h3 class="gobierno-nombre">José Matías Delgado</h3>
+                        <p class="gobierno-descripcion">Conocido como "El Padre de la Patria", líder del primer movimiento independentista en 1811 y figura clave en la independencia de 1821. Sacerdote y político, promovió la educación y la autonomía centroamericana.</p>
+                    </div>
+                </div>
+                
+                <!-- Gobierno 2 -->
+                <div class="gobierno-item">
+                    <div class="gobierno-imagen">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a3/Barrios_presidente.jpg/250px-Barrios_presidente.jpg" alt="Gerardo Barrios">
+                        <div class="badge-epoca">Siglo XIX</div>
+                    </div>
+                    <div class="gobierno-contenido">
+                        <p class="gobierno-periodo">1859-1863</p>
+                        <h3 class="gobierno-nombre">Gerardo Barrios</h3>
+                        <p class="gobierno-descripcion">Promovió la modernización del país, el cultivo del café y la educación pública. Implementó reformas liberales y enfrentó conflictos con Guatemala. Fue derrocado y ejecutado en 1865.</p>
+                    </div>
+                </div>
+                
+                <!-- Gobierno 3 -->
+                <div class="gobierno-item">
+                    <div class="gobierno-imagen">
+                        <img src="https://www.ecured.cu/images/thumb/a/a9/Maximiliano_hdz.jpg/260px-Maximiliano_hdz.jpg" alt="Maximiliano Hernández Martínez">
+                        <div class="badge-epoca">Dictadura</div>
+                    </div>
+                    <div class="gobierno-contenido">
+                        <p class="gobierno-periodo">1931-1944</p>
+                        <h3 class="gobierno-nombre">Maximiliano H. Martínez</h3>
+                        <p class="gobierno-descripcion">Líder autoritario que reprimió el levantamiento campesino de 1932 (La Matanza). Gobernó con mano dura hasta ser derrocado por una huelga general. Conocido por sus creencias teosóficas.</p>
+                    </div>
+                </div>
+                
+                <!-- Gobierno 4 -->
+                <div class="gobierno-item">
+                    <div class="gobierno-imagen">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/60/Jos%C3%A9_Napole%C3%B3n_Duarte_1987c.jpg/1200px-Jos%C3%A9_Napole%C3%B3n_Duarte_1987c.jpg" alt="José Napoleón Duarte">
+                        <div class="badge-epoca">Transición</div>
+                    </div>
+                    <div class="gobierno-contenido">
+                        <p class="gobierno-periodo">1984-1989</p>
+                        <h3 class="gobierno-nombre">José Napoleón Duarte</h3>
+                        <p class="gobierno-descripcion">Primer presidente civil en décadas, gobernó durante la guerra civil intentando negociaciones de paz. Líder del partido Demócrata Cristiano, enfrentó terremotos y crisis económica.</p>
+                    </div>
+                </div>
+                
+                <!-- Gobierno 5 -->
+                <div class="gobierno-item">
+                    <div class="gobierno-imagen">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/0/08/Alfredo_Cristiani.jpg" alt="Alfredo Cristiani">
+                        <div class="badge-epoca">Post-Guerra</div>
+                    </div>
+                    <div class="gobierno-contenido">
+                        <p class="gobierno-periodo">1989-1994</p>
+                        <h3 class="gobierno-nombre">Alfredo Cristiani</h3>
+                        <p class="gobierno-descripcion">Presidente durante la firma de los Acuerdos de Paz en 1992 que pusieron fin a 12 años de guerra civil. Líder del partido ARENA, impulsó reformas económicas neoliberales.</p>
+                    </div>
+                </div>
+                
+                <!-- Gobierno 6 -->
+                <div class="gobierno-item">
+                    <div class="gobierno-imagen">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/3/3f/Mauricio_Funes_%28Brasilia%2C_May_2008%29.jpg" alt="Mauricio Funes">
+                        <div class="badge-epoca">Siglo XXI</div>
+                    </div>
+                    <div class="gobierno-contenido">
+                        <p class="gobierno-periodo">2009-2014</p>
+                        <h3 class="gobierno-nombre">Mauricio Funes</h3>
+                        <p class="gobierno-descripcion">Primer presidente del FMLN tras su transformación en partido político. Periodista de profesión, enfrentó desafíos de violencia y crisis económica global. Su gobierno marcó alternancia política.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección de economía histórica -->
+        <section class="economia-historica aparecer">
+            <h2 class="titulo-seccion">Evolución Económica</h2>
+            <p class="texto-intro">La economía salvadoreña ha pasado por diferentes modelos productivos a lo largo de su historia, cada uno dejando huella en el desarrollo del país:</p>
+            
+            <div class="productos-historicos">
+                <!-- Producto 1 -->
+                <div class="producto-item">
+                    <div class="producto-imagen">
+                        <img src="https://www.contrapunto.com.sv/wp-content/uploads/2020/12/cacao-el-salvador-cp-18082017.jpg" alt="Cacao">
+                    </div>
+                    <div class="producto-contenido">
+                        <h3 class="producto-nombre">Cacao</h3>
+                        <p class="producto-epoca">Época Precolombina</p>
+                        <p class="producto-descripcion">Principal producto de intercambio comercial en la época pipil, usado como moneda y en rituales. El chocolate era una bebida ceremonial.</p>
+                    </div>
+                </div>
+                
+                <!-- Producto 2 -->
+                <div class="producto-item">
+                    <div class="producto-imagen">
+                        <img src="https://guanacos.com/wp-content/uploads/2021/08/Foto-Anil.jpg" alt="Añil">
+                    </div>
+                    <div class="producto-contenido">
+                        <h3 class="producto-nombre">Añil</h3>
+                        <p class="producto-epoca">Período Colonial</p>
+                        <p class="producto-descripcion">Tinte azul extraído de la planta jiquilite, principal exportación durante la colonia. Generó grandes fortunas pero con explotación indígena.</p>
+                    </div>
+                </div>
+                
+                <!-- Producto 3 -->
+                <div class="producto-item">
+                    <div class="producto-imagen">
+                        <img src="https://elsalvador.travel/system/wp-content/uploads/2022/01/2021-cafe-coffee-29-min.jpg" alt="Café">
+                    </div>
+                    <div class="producto-contenido">
+                        <h3 class="producto-nombre">Café</h3>
+                        <p class="producto-epoca">Siglo XIX-XX</p>
+                        <p class="producto-descripcion">Sustituyó al añil como principal producto de exportación. Transformó la estructura social y financió infraestructura nacional.</p>
+                    </div>
+                </div>
+                
+                <!-- Producto 4 -->
+                <div class="producto-item">
+                    <div class="producto-imagen">
+                        <img src="https://www.revistachacra.com.ar/files/image/24/24135/5b16b70ad9da8_837_627!.jpg?s=40ea118ec7f3c528b94b10a792e9f820&d=1715468774" alt="Algodón">
+                    </div>
+                    <div class="producto-contenido">
+                        <h3 class="producto-nombre">Algodón</h3>
+                        <p class="producto-epoca">Décadas 1950-1970</p>
+                        <p class="producto-descripcion">Cultivo temporal que generó bonanza económica pero con graves impactos ambientales. Base de la incipiente industria textil.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección del escudo nacional -->
+        <section class="escudo-nacional aparecer">
+            <div class="escudo-info">
+                <h2 class="titulo-seccion">Historia del Escudo Nacional</h2>
+                <p>El escudo de armas de El Salvador ha tenido varias versiones a lo largo de su historia, reflejando los cambios políticos del país:</p>
+                
+                <div class="lista-evolucion">
+                    <div class="evolucion-item">
+                        <p class="evolucion-periodo">1823-1841</p>
+                        <p>Primer escudo como parte de las Provincias Unidas del Centro de América, con cinco volcanes representando las cinco naciones.</p>
+                    </div>
+                    <div class="evolucion-item">
+                        <p class="evolucion-periodo">1841-1865</p>
+                        <p>Primer escudo nacional independiente, con elementos similares pero modificados para reflejar la soberanía salvadoreña.</p>
+                    </div>
+                    <div class="evolucion-item">
+                        <p class="evolucion-periodo">1865-1912</p>
+                        <p>Diseño con influencia francesa durante la época de Gerardo Barrios, incluyendo un gorro frigio como símbolo de libertad.</p>
+                    </div>
+                    <div class="evolucion-item">
+                        <p class="evolucion-periodo">1912-Actualidad</p>
+                        <p>Diseño actual creado por Rafael Barraza Rodríguez, con elementos que representan las cinco naciones centroamericanas, la libertad, la igualdad y la fraternidad.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="escudo-imagen">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e6/Coat_of_arms_of_El_Salvador.svg/1200px-Coat_of_arms_of_El_Salvador.svg.png" alt="Escudo Nacional de El Salvador">
+            </div>
+        </section>
+    </main>
+
+    <!-- Modales para cada época -->
+    <!-- Modal Precolombina -->
+    <div id="modalPrecolombina" class="modal">
+        <div class="modal-contenido">
+            <span class="cerrar-modal" onclick="cerrarModal('modalPrecolombina')">&times;</span>
+            <h2 class="modal-titulo">Época Precolombina en Detalle</h2>
+            <img src="https://scontent.fsal10-1.fna.fbcdn.net/v/t1.6435-9/106088018_2431879223776337_6407967152555242110_n.jpg?stp=dst-jpg_p180x540_tt6&_nc_cat=111&ccb=1-7&_nc_sid=833d8c&_nc_ohc=9xTtB_LvkK4Q7kNvwGEgl5v&_nc_oc=AdnpEFewxCBgRPvq9n3SMl9DotwEsK-yk-TBO07tdt0MIvnf-7HJADPO2GG5j5wYFko&_nc_zt=23&_nc_ht=scontent.fsal10-1.fna&_nc_gid=J8clCKl4pFQtfrXHcdXY4g&oh=00_AfNZbQYkNd1sHELqyIHN9SmOd1Rl75qfKszwPg-PtNCbdg&oe=687B2AE6" alt="Ruinas de Tazumal" class="modal-imagen">
+            
+            <p class="modal-texto">El territorio de El Salvador fue habitado por diversas civilizaciones prehispánicas desde los primeros asentamientos hasta la llegada de los españoles en 1524. Durante este extenso período, estas comunidades no solo se adaptaron a la rica geografía local, sino que desarrollaron sofisticados sistemas de vida, convirtiendo la región en un importante corredor de intercambio y dejando un profundo legado.
+
+                Durante este período, el territorio fue habitado principalmente por tres grupos indígenas:
+
+                <br><br>
+                <strong>Los Pipiles:</strong> Grupo nahua que llegó desde México alrededor del año 900 d.C. Establecieron el Señorío de Cuzcatlán, una confederación de ciudades-estado con una organización política y social compleja. Su lengua, el náhuat, aún es hablada por algunas comunidades.
+                <br><br><strong>Los Lencas:</strong> Habitaban principalmente la zona oriental del país. Eran expertos alfareros y agricultores, con una organización social basada en cacicazgos.</br></br>
+                <strong>Los Mayas:</strong> Ocuparon la zona occidental, especialmente el departamento de Santa Ana. Construyeron importantes centros ceremoniales como Tazumal y Casa Blanca.</br></br></p>
+            
+            <div class="modal-galeria">
+                <div class="galeria-item">
+                    <img src="https://online.salvadoreantours.com/wp-content/uploads/2016/05/Arqueologia-San-Andres-1-e1463583824480.jpg" alt="Ruinas de San Andrés">
+                    <p class="descripcion-imagen">Ruinas de San Andrés</p>
+                </div>
+                <div class="galeria-item">
+                    <img src="https://elsalvadorprecolombino.info.sv/wp-content/uploads/arte-precolombino-en-el-salvador.jpg" alt="Artesanías precolombinas">
+                    <p class="descripcion-imagen">Artesanías precolombinas</p>
+                </div>
+                <div class="galeria-item">
+                    <img src="https://elsalvadorprecolombino.info.sv/wp-content/uploads/8e51d52e66014d79d8ef3db2ee414ebd.jpg" alt="Cerámica precolombina">
+                    <p class="descripcion-imagen">Cerámica precolombina</p>
+                </div>
+            </div>
+            
+            <p class="modal-texto">La economía se basaba en la agricultura (maíz, frijol, cacao, algodón), el comercio y la artesanía. Los pipiles desarrollaron sofisticados sistemas de irrigación y terrazas agrícolas. El cacao era especialmente valorado, usándose como moneda y en rituales religiosos.</p>
+        </div>
+    </div>
+
+    <!-- Modal Colonial -->
+    <div id="modalColonial" class="modal">
+        <div class="modal-contenido">
+            <span class="cerrar-modal" onclick="cerrarModal('modalColonial')">&times;</span>
+            <h2 class="modal-titulo">Período Colonial en Detalle</h2>
+            <img src="https://estaticos-cdn.prensaiberica.es/clip/85fd9385-9b09-405d-a77e-70d247977b90_16-9-aspect-ratio_default_0.jpg" alt="Arquitectura colonial" class="modal-imagen">
+            
+            <p class="modal-texto">El período colonial en El Salvador (1524-1821) comenzó con la conquista española liderada por Pedro de Alvarado en 1524. La resistencia indígena, especialmente de los pipiles, fue feroz pero finalmente sofocada. Para 1540, la mayoría de la población nativa había sido sometida.</p>
+            
+            <div class="modal-galeria">
+                <div class="galeria-item">
+                    <img src="https://lh4.googleusercontent.com/-F84ucFVGsQU/VA89OW5TsgI/AAAAAAAAGJc/j0abn_cOw9I/s480/historia-anil-chalatenango.jpg" alt="Producción de añil">
+                    <p class="descripcion-imagen">Producción de añil</p>
+                </div>
+                <div class="galeria-item">
+                    <img src="https://www.cultura.gob.sv/wp-content/uploads/2023/06/NOTA_W.jpg" alt="Iglesia colonial">
+                    <p class="descripcion-imagen">Iglesia colonial</p>
+                </div>
+                <div class="galeria-item">
+                    <img src="https://san-salvador.diplo.de/resource/blob/2164256/52c31c298cdb6c2aae5b32295230bda0/landkarte-sonnenstern-groesser-data.jpg" alt="Mapa colonial">
+                    <p class="descripcion-imagen">Mapa colonial</p>
+                </div>
+            </div>
+            
+            <p class="modal-texto">La economía giró en torno al cultivo del añil (jiquilite), un tinte azul muy valorado en Europa. Las haciendas añileras funcionaban con mano de obra indígena en condiciones de semi-esclavitud. Este monocultivo generó grandes fortunas pero también deforestación y dependencia económica.</p>
+        </div>
+    </div>
+
+    <!-- Modal Independencia -->
+    <div id="modalIndependencia" class="modal">
+        <div class="modal-contenido">
+            <span class="cerrar-modal" onclick="cerrarModal('modalIndependencia')">&times;</span>
+            <h2 class="modal-titulo">Independencia y Siglo XIX en Detalle</h2>
+            <img src="https://guanacos.com/wp-content/uploads/2023/02/GUANACOS-PRIMER-GRITO-DE-INDEPENDENCIA-EN-EL-SALVADOR-2.jpg" alt="San Salvador en el siglo XIX" class="modal-imagen">
+            
+            <p class="modal-texto">El proceso independentista en El Salvador tuvo sus primeros brotes en 1811 con el Primer Grito de Independencia liderado por José Matías Delgado y Manuel José Arce. Finalmente, el 15 de septiembre de 1821 se firmó el Acta de Independencia de Centroamérica.</p>
+            
+            <div class="modal-galeria">
+                <div class="galeria-item">
+                    <img src="https://guanacos.com/wp-content/uploads/2021/09/Acta-de-Independencia-de-Centroamerica-660x1024.jpg" alt="Acta de Independencia">
+                    <p class="descripcion-imagen">Acta de Independencia</p>
+                </div>
+                <div class="galeria-item">
+                    <img src="https://live.staticflickr.com/4029/4404751231_0b15bbb896_b.jpg" alt="Batallas de independencia">
+                    <p class="descripcion-imagen">Batallas de independencia</p>
+                </div>
+                <div class="galeria-item">
+                    <img src="https://www.laprensagrafica.com/__export/1535582573467/sites/prensagrafica/img/2018/08/29/gerardo-barrios-1.jpg_1902800913.jpg" alt="Gerardo Barrios">
+                    <p class="descripcion-imagen">Gerardo Barrios</p>
+                </div>
+            </div>
+            
+            <p class="modal-texto">El siglo XIX estuvo marcado por luchas entre liberales (federalistas, anticlericales) y conservadores (centralistas, pro-iglesia), intentos de reunificación centroamericana bajo liderazgo salvadoreño, y la transición económica del añil al café desde 1850.</p>
+        </div>
+    </div>
+
+    <!-- Modal Moderna -->
+    <div id="modalModerna" class="modal">
+        <div class="modal-contenido">
+            <span class="cerrar-modal" onclick="cerrarModal('modalModerna')">&times;</span>
+            <h2 class="modal-titulo">Época Moderna en Detalle</h2>
+            <img src="https://static.dw.com/image/52018698_605.jpg" alt="Acuerdos de Paz" class="modal-imagen">
+            
+            <p class="modal-texto">El siglo XX comenzó con el dominio de la oligarquía cafetalera. En 1931, el general Maximiliano Hernández Martínez llegó al poder tras un golpe de estado, iniciando una serie de gobiernos militares que durarían hasta 1979.</p>
+            
+            <div class="modal-galeria">
+                <div class="galeria-item">
+                    <img src="https://ca-times.brightspotcdn.com/dims4/default/9866f0d/2147483647/strip/true/crop/3851x2567+0+0/resize/2000x1333!/quality/75/?url=https%3A%2F%2Fcalifornia-times-brightspot.s3.amazonaws.com%2F99%2F74%2F9ae504354526b3f0cd4ccf20fdb6%2Fgettyimages-1142494534.jpg" alt="Guerra Civil">
+                    <p class="descripcion-imagen">Guerra Civil</p>
+                </div>
+                <div class="galeria-item">
+                    <img src="https://arzobispadosansalvador.org/wp-content/uploads/2017/04/ROMERO0FICIALfinal.jpg" alt="Monseñor Romero">
+                    <p class="descripcion-imagen">Monseñor Romero</p>
+                </div>
+                <div class="galeria-item">
+                    <img src="https://cdn-pro.elsalvador.com/wp-content/uploads/2022/10/Imagen-TERREMOTO-86-31.jpg" alt="Terremoto de 1986">
+                    <p class="descripcion-imagen">Terremoto de 1986</p>
+                </div>
+            </div>
+            
+            <p class="modal-texto">La segunda mitad del siglo estuvo dominada por creciente desigualdad social y represión política, el surgimiento de movimientos guerrilleros en los 70, el asesinato de Monseñor Óscar Romero (1980), el terremoto de 1986 y la Guerra Civil (1980-1992) entre el gobierno y el FMLN.</p>
+        </div>
+    </div>
+
+    <!-- Pie de página -->
+    <footer class="pie-pagina">
+        <div class="contenido-pie">
+            <div class="redes-sociales">
+                <a href="#" class="icono-red"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" class="icono-red"><i class="fab fa-twitter"></i></a>
+                <a href="#" class="icono-red"><i class="fab fa-instagram"></i></a>
+                <a href="#" class="icono-red"><i class="fab fa-youtube"></i></a>
+            </div>
+            <div class="derechos">
+                <p>&copy; 2025 Historia de El Salvador. Todos los derechos de propiedad intelectual e industrial reservados.</p>
+                <p>Producido y auspiciado por el Ministerio de Cultura de la República de El Salvador.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Botón flotante -->
+    <div class="boton-flotante" id="btnVolverArriba">
+        <i class="fas fa-arrow-up"></i>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Animaciones al hacer scroll
+            function animarAlScroll() {
+                const elementos = document.querySelectorAll('.aparecer');
+                
+                elementos.forEach(elemento => {
+                    const posicionElemento = elemento.getBoundingClientRect().top;
+                    const posicionPantalla = window.innerHeight / 1.2;
+                    
+                    if (posicionElemento < posicionPantalla) {
+                        elemento.classList.add('visible');
+                    }
+                });
+            }
+            
+            window.addEventListener('scroll', animarAlScroll);
+            animarAlScroll(); // Ejecutar al cargar
+            
+            // Botón volver arriba
+            const btnVolverArriba = document.getElementById('btnVolverArriba');
+            
+            window.addEventListener('scroll', function() {
+                if (window.pageYOffset > 300) {
+                    btnVolverArriba.style.display = 'flex';
+                } else {
+                    btnVolverArriba.style.display = 'none';
+                }
+            });
+            
+            btnVolverArriba.addEventListener('click', function() {
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            });
+            
+            // Efecto hover en botones
+            const botonesExplorar = document.querySelectorAll('.boton-explorar');
+            
+            botonesExplorar.forEach(boton => {
+                boton.addEventListener('mouseenter', function() {
+                    this.querySelector('i').style.transform = 'translateX(5px)';
+                });
+                
+                boton.addEventListener('mouseleave', function() {
+                    this.querySelector('i').style.transform = 'translateX(0)';
+                });
+            });
+        });
+
+        // Funciones para los modales
+        function abrirModal(idModal) {
+            document.getElementById(idModal).style.display = 'block';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function cerrarModal(idModal) {
+            document.getElementById(idModal).style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        // Cerrar modal al hacer clic fuera del contenido
+        window.onclick = function(event) {
+            if (event.target.className === 'modal') {
+                event.target.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            }
+        }
+    </script>
+</body>
+</html>
